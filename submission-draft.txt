@@ -1,0 +1,14 @@
+﻿TAGLINE:
+Pre-bin circular decision HUD that prioritizes reuse and highlights mis-sort risk in English and Hindi.
+
+LIVE DEMO:
+https://prashantdev13.github.io/short-snap/
+
+GITHUB REPO:
+https://github.com/prashantdev13/short-snap
+
+WHAT IT DOES:
+ShortSnap helps users evaluate items before they reach a bin by ranking circular routes (Reuse > Donate > Compost/Recycle), calculating Circular Index scores across item conditions (Clean, Worn, Mixed), and contrasting Optimal Route against Mis-Sort Risk. It tracks Sorted Units, Waste Diverted, and CO2 Prevented, includes Sample Batch, Run Demo, and Judge Brief, and switches smoothly between English (EN) and Hindi (HI).
+
+HOW WE BUILT IT:
+Built as a zero-dependency, single-file HTML/CSS/JS application (index.html) with a HUD-inspired layout, vanilla JavaScript decision rules, live batch telemetry, and bilingual UI state, hosted on GitHub Pages and documented with a structured README.md, GitHub Wiki, and Projects board.
