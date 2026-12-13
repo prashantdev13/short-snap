@@ -6,18 +6,19 @@
   <title>ShortSnap // Circular Command Engine</title>
   <style>
     :root {
-      --bg: #04070f;
-      --grid: rgba(56, 189, 248, 0.06);
-      --panel: rgba(9, 15, 29, 0.92);
-      --card: rgba(14, 24, 46, 0.92);
-      --card-hi: rgba(20, 35, 66, 0.96);
-      --txt: #f1f5f9;
+      --bg: #03060d;
+      --grid: rgba(0, 212, 255, 0.065);
+      --panel: rgba(8, 14, 28, 0.94);
+      --card: rgba(13, 23, 45, 0.95);
+      --card-hi: rgba(19, 34, 66, 0.98);
+      --txt: #f8fafc;
       --mut: #94a3b8;
-      --neon-g: #00f59b;
-      --neon-c: #00d4ff;
-      --neon-a: #ffb020;
-      --neon-r: #ff4d6d;
-      --line: rgba(56, 189, 248, 0.22);
+      --g: #00f59b;
+      --c: #00d4ff;
+      --a: #ffb020;
+      --r: #ff4d6d;
+      --v: #a855f7;
+      --line: rgba(0, 212, 255, 0.22);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
     body {
@@ -25,209 +26,241 @@
       background-image:
         linear-gradient(to right, var(--grid) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
-        radial-gradient(circle at 85% 8%, rgba(0, 245, 155, 0.14), transparent 36%),
-        radial-gradient(circle at 12% 12%, rgba(0, 212, 255, 0.16), transparent 40%);
-      background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+        radial-gradient(circle at 82% 6%, rgba(0, 245, 155, 0.16), transparent 36%),
+        radial-gradient(circle at 14% 10%, rgba(0, 212, 255, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(168, 85, 247, 0.09), transparent 45%);
+      background-size: 30px 30px, 30px 30px, 100% 100%, 100% 100%, 100% 100%;
       color: var(--txt);
       min-height: 100vh;
-      padding: 20px 14px 60px;
+      padding: 18px 14px 64px;
     }
-    .hud { max-width: 1000px; margin: 0 auto; }
-    .hud-top {
-      background: var(--panel);
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    .sys-strip {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(8, 14, 28, 0.85); border: 1px solid rgba(0, 245, 155, 0.25);
+      border-radius: 10px; padding: 8px 14px; margin-bottom: 12px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+      color: var(--g);
+    }
+    .sys-strip span.dim { color: var(--mut); }
+    .hero {
+      background: linear-gradient(135deg, rgba(16, 29, 56, 0.97), rgba(8, 14, 28, 0.97));
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 0 32px rgba(0, 212, 255, 0.08);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(0, 212, 255, 0.09);
     }
-    .title-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .hex {
-      width: 36px; height: 36px; border-radius: 9px;
-      background: linear-gradient(135deg, rgba(0, 245, 155, 0.22), rgba(0, 212, 255, 0.22));
-      border: 1px solid var(--neon-c);
-      color: var(--neon-g); font-weight: 900; font-size: 0.92rem;
+    .brand-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .logo-box {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: linear-gradient(135deg, rgba(0, 245, 155, 0.2), rgba(0, 212, 255, 0.22));
+      border: 1px solid var(--g); color: var(--g);
       display: inline-flex; align-items: center; justify-content: center;
-      letter-spacing: 0.5px;
+      box-shadow: 0 0 18px rgba(0, 245, 155, 0.2);
     }
-    .hud-top h1 { font-size: 1.65rem; letter-spacing: 0.4px; font-weight: 800; }
-    .tag {
-      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase;
+    .hero h1 { font-size: 1.78rem; font-weight: 900; letter-spacing: -0.3px; }
+    .badge-pro {
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase;
       padding: 4px 10px; border-radius: 6px;
-      background: rgba(0, 245, 155, 0.12); color: var(--neon-g);
-      border: 1px solid rgba(0, 245, 155, 0.35);
+      background: rgba(0, 212, 255, 0.14); color: var(--c); border: 1px solid rgba(0, 212, 255, 0.38);
     }
-    .hud-sub { color: var(--mut); font-size: 0.9rem; margin-top: 6px; max-width: 640px; line-height: 1.45; }
-    .ctrl-bar { display: flex; flex-wrap: wrap; gap: 8px; }
-    .ctrl-btn {
+    .tagline {
+      margin-top: 8px; font-size: 0.96rem; font-weight: 600; color: #e2e8f0; line-height: 1.45; max-width: 650px;
+    }
+    .tagline em { font-style: normal; color: var(--g); font-weight: 700; }
+    .ctrl-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-top {
       background: var(--card-hi); color: var(--txt); border: 1px solid var(--line);
-      padding: 8px 13px; border-radius: 9px; font-size: 0.82rem; font-weight: 700;
+      padding: 9px 13px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
       cursor: pointer; transition: 0.15s ease;
     }
-    .ctrl-btn:hover { border-color: var(--neon-c); box-shadow: 0 0 14px rgba(0, 212, 255, 0.2); }
-    .telemetry {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    .btn-top:hover { border-color: var(--c); transform: translateY(-1px); }
+    .btn-top.accent {
+      background: linear-gradient(135deg, rgba(0, 245, 155, 0.2), rgba(0, 212, 255, 0.2));
+      border-color: var(--g); color: #ecfdf5;
+    }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px; margin-bottom: 14px;
     }
-    .t-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+    .kpi {
+      background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 15px 16px;
+      position: relative; overflow: hidden;
     }
-    .t-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--mut); font-weight: 700; }
-    .t-val { font-size: 1.42rem; font-weight: 800; margin-top: 5px; color: var(--neon-c); }
-    .t-val.g { color: var(--neon-g); }
-    .t-val.a { color: var(--neon-a); }
-    .bar-track {
+    .kpi::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--c), var(--g)); opacity: 0.75;
+    }
+    .kpi-t { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.85px; color: var(--mut); font-weight: 700; }
+    .kpi-n { font-size: 1.48rem; font-weight: 900; margin-top: 6px; color: var(--c); }
+    .kpi-n.g { color: var(--g); }
+    .kpi-n.a { color: var(--a); }
+    .meter {
       width: 100%; height: 6px; border-radius: 99px; background: rgba(148, 163, 184, 0.16);
       margin-top: 8px; overflow: hidden;
     }
-    .bar-fill {
-      height: 100%; width: 95%; background: linear-gradient(90deg, var(--neon-c), var(--neon-g));
+    .meter-fill {
+      height: 100%; width: 95%; background: linear-gradient(90deg, var(--c), var(--g));
       transition: width 0.25s ease;
     }
-    .console {
-      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 14px;
+    .panel {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-bottom: 14px;
     }
-    .search-wrap { margin-bottom: 16px; }
+    .search-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .search-in {
-      width: 100%; background: var(--panel); border: 1px solid var(--line); color: var(--txt);
-      padding: 11px 14px; border-radius: 10px; font-size: 0.9rem; outline: none;
+      flex: 1; min-width: 220px; background: var(--panel); border: 1px solid var(--line); color: var(--txt);
+      padding: 11px 14px; border-radius: 11px; font-size: 0.9rem; outline: none;
     }
-    .search-in:focus { border-color: var(--neon-c); box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.16); }
-    .sec-tag {
+    .search-in:focus { border-color: var(--c); box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.16); }
+    .sec-h {
       font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.9px;
-      color: var(--neon-c); margin-bottom: 10px;
+      color: var(--c); margin-bottom: 10px;
     }
-    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; }
-    .node-btn {
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(152px, 1fr)); gap: 9px; }
+    .choice {
       background: var(--panel); color: var(--txt); border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 10px; padding: 11px 12px; font-size: 0.88rem; font-weight: 600;
+      border-radius: 11px; padding: 11px 12px; font-size: 0.88rem; font-weight: 600;
       text-align: left; cursor: pointer; transition: 0.14s ease;
     }
-    .node-btn:hover { background: var(--card-hi); border-color: var(--neon-c); }
-    .node-btn.active {
-      background: rgba(0, 245, 155, 0.12); border-color: var(--neon-g); color: #d1fae5;
-      box-shadow: 0 0 14px rgba(0, 245, 155, 0.16);
+    .choice:hover { background: var(--card-hi); border-color: var(--c); }
+    .choice.active {
+      background: rgba(0, 245, 155, 0.13); border-color: var(--g); color: #d1fae5;
+      box-shadow: 0 0 16px rgba(0, 245, 155, 0.18);
     }
-    .engine-out {
-      margin-top: 18px; background: var(--panel); border: 1px solid rgba(0, 245, 155, 0.32);
-      border-radius: 14px; padding: 18px;
+    .stage {
+      margin-top: 18px;
+      background: linear-gradient(180deg, rgba(10, 18, 36, 0.98), rgba(7, 13, 26, 0.98));
+      border: 1px solid rgba(0, 245, 155, 0.35);
+      border-radius: 16px; padding: 18px;
+      box-shadow: 0 0 24px rgba(0, 245, 155, 0.08);
     }
-    .out-head {
+    .stage-top {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;
     }
-    .cmd-badge {
-      font-size: 0.94rem; font-weight: 800; letter-spacing: 0.4px;
-      padding: 7px 14px; border-radius: 8px;
-      background: rgba(0, 245, 155, 0.14); color: var(--neon-g); border: 1px solid rgba(0, 245, 155, 0.38);
+    .action-pill {
+      font-size: 1rem; font-weight: 900; letter-spacing: 0.4px;
+      padding: 8px 15px; border-radius: 9px;
+      background: rgba(0, 245, 155, 0.15); color: var(--g); border: 1px solid rgba(0, 245, 155, 0.42);
     }
-    .cmd-badge.c { background: rgba(0, 212, 255, 0.14); color: var(--neon-c); border-color: rgba(0, 212, 255, 0.38); }
-    .cmd-badge.a { background: rgba(255, 176, 32, 0.15); color: var(--neon-a); border-color: rgba(255, 176, 32, 0.4); }
-    .spec-pills { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; }
-    .spec-pills span {
-      background: var(--card); border: 1px solid var(--line); padding: 5px 10px; border-radius: 6px; color: #cbd5e1; font-weight: 600;
+    .action-pill.c { background: rgba(0, 212, 255, 0.15); color: var(--c); border-color: rgba(0, 212, 255, 0.42); }
+    .action-pill.a { background: rgba(255, 176, 32, 0.16); color: var(--a); border-color: rgba(255, 176, 32, 0.42); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; }
+    .chips span {
+      background: var(--card); border: 1px solid var(--line); padding: 5px 10px; border-radius: 7px; color: #cbd5e1; font-weight: 700;
     }
-    .dual { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 12px 0 14px; }
-    .box-ok {
-      background: rgba(0, 245, 155, 0.09); border: 1px solid rgba(0, 245, 155, 0.3);
-      border-radius: 10px; padding: 12px; font-size: 0.85rem; color: #d1fae5; line-height: 1.45;
+    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 12px 0 14px; }
+    .good-box {
+      background: rgba(0, 245, 155, 0.09); border: 1px solid rgba(0, 245, 155, 0.32);
+      border-radius: 11px; padding: 12px; font-size: 0.85rem; color: #d1fae5; line-height: 1.45;
     }
-    .box-err {
-      background: rgba(255, 77, 109, 0.1); border: 1px solid rgba(255, 77, 109, 0.35);
-      border-radius: 10px; padding: 12px; font-size: 0.85rem; color: #ffe4e6; line-height: 1.45;
+    .bad-box {
+      background: rgba(255, 77, 109, 0.11); border: 1px solid rgba(255, 77, 109, 0.36);
+      border-radius: 11px; padding: 12px; font-size: 0.85rem; color: #ffe4e6; line-height: 1.45;
     }
-    .steps { list-style: none; display: grid; gap: 6px; margin-bottom: 16px; }
-    .steps li { font-size: 0.87rem; color: #cbd5e1; padding-left: 18px; position: relative; }
-    .steps li::before { content: "//"; position: absolute; left: 0; color: var(--neon-c); font-weight: 800; }
-    .bar-act { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .btn-exec {
-      background: var(--neon-g); color: #031910; border: none; padding: 10px 16px;
-      border-radius: 9px; font-weight: 800; font-size: 0.86rem; cursor: pointer;
+    .bullets { list-style: none; display: grid; gap: 6px; margin-bottom: 16px; }
+    .bullets li { font-size: 0.87rem; color: #cbd5e1; padding-left: 20px; position: relative; }
+    .bullets li::before { content: "//"; position: absolute; left: 0; color: var(--c); font-weight: 800; }
+    .foot-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-main {
+      background: var(--g); color: #031910; border: none; padding: 10px 16px;
+      border-radius: 10px; font-weight: 900; font-size: 0.86rem; cursor: pointer;
     }
-    .btn-alt {
+    .btn-sec {
       background: transparent; color: var(--txt); border: 1px solid var(--line);
-      padding: 10px 14px; border-radius: 9px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+      padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
     }
-    .btn-alt:hover { border-color: var(--neon-c); }
-    .ack { font-size: 0.8rem; color: var(--neon-g); font-weight: 700; }
-    .brief {
-      display: none; margin-bottom: 14px; background: var(--card-hi); border: 1px dashed var(--neon-c);
+    .btn-sec:hover { border-color: var(--c); }
+    .ping { font-size: 0.8rem; color: var(--g); font-weight: 800; }
+    .brief-panel {
+      display: none; margin-bottom: 14px; background: var(--card-hi); border: 1px dashed var(--c);
       border-radius: 14px; padding: 14px 16px; font-size: 0.88rem; line-height: 1.55; color: #e2e8f0;
     }
-    .log-line {
-      background: var(--panel); border: 1px solid var(--line); padding: 10px 14px; border-radius: 10px;
+    .entry {
+      background: var(--panel); border: 1px solid var(--line); padding: 10px 14px; border-radius: 11px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.85rem;
     }
     .mut { color: var(--mut); font-size: 0.78rem; }
   </style>
 </head>
 <body>
-  <div class="hud">
-    <div class="hud-top">
+  <div class="wrap">
+    <div class="sys-strip">
+      <span>● SHORTSNAP // PRE-BIN DECISION ENGINE</span>
+      <span class="dim">CIRCULAR ROUTING + MIS-SORT TELEMETRY</span>
+      <span>ARBITER HACKS V1</span>
+    </div>
+
+    <div class="hero">
       <div>
-        <div class="title-wrap">
-          <span class="hex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.36 6.36L3 16"/><path d="M3 12a9 9 0 0 1 15.36-6.36L21 8"/><path d="M3 21v-5h5"/><path d="M21 3v5h-5"/></svg></span>
+        <div class="brand-row">
+          <span class="logo-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 1-15.36 6.36L3 16"/>
+              <path d="M3 12a9 9 0 0 1 15.36-6.36L21 8"/>
+              <path d="M3 21v-5h5"/>
+              <path d="M21 3v5h-5"/>
+            </svg>
+          </span>
           <h1>ShortSnap</h1>
-          <span class="tag">ARBITER HACKS V1 // CIRCULAR HUD</span>
+          <span class="badge-pro">CIRCULAR HUD // V1</span>
         </div>
-        <p class="hud-sub" id="sub">Futuristic Waste & Mis-Sort Decision Engine — evaluates circular score, compares right vs. wrong routes, and logs real-time impact.</p>
+        <p class="tagline" id="sub">Stop contamination <em>before</em> the bin — real-time Circular Index, right vs. wrong disposal impact, and instant bilingual decision support.</p>
       </div>
-      <div class="ctrl-bar">
-        <button class="ctrl-btn" onclick="cycleCase()">Run Demo</button>
-        <button class="ctrl-btn" onclick="toggleBrief()">Judge Brief</button>
-        <button class="ctrl-btn" onclick="flipLang()">HI / EN</button>
+      <div class="ctrl-group">
+        <button class="btn-top accent" onclick="seedBatch()">⚡ Sample Batch</button>
+        <button class="btn-top" onclick="cycleCase()">▶ Run Demo</button>
+        <button class="btn-top" onclick="toggleBrief()">Judge Brief</button>
+        <button class="btn-top" onclick="flipLang()">HI / EN</button>
       </div>
     </div>
 
-    <div class="brief" id="briefBox">
+    <div class="brief-panel" id="briefBox">
       <strong>ShortSnap Command Pitch:</strong> Instead of static bin labels, ShortSnap computes a real-time <em>Circular Score</em>, highlights <em>Mis-Sort Contamination</em> before disposal happens, and tracks batch weight + CO2 savings in one zero-dependency interface.
     </div>
 
-    <div class="telemetry">
-      <div class="t-card">
-        <div class="t-lbl" id="k1">Sorted Units</div>
-        <div class="t-val g" id="m1">0</div>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-t" id="k1">Sorted Units</div>
+        <div class="kpi-n g" id="m1">0</div>
       </div>
-      <div class="t-card">
-        <div class="t-lbl" id="k2">Waste Diverted</div>
-        <div class="t-val" id="m2">0.00 kg</div>
+      <div class="kpi">
+        <div class="kpi-t" id="k2">Waste Diverted</div>
+        <div class="kpi-n" id="m2">0.00 kg</div>
       </div>
-      <div class="t-card">
-        <div class="t-lbl" id="k3">CO2 Prevented</div>
-        <div class="t-val a" id="m3">0.00 kg</div>
+      <div class="kpi">
+        <div class="kpi-t" id="k3">CO2 Prevented</div>
+        <div class="kpi-n a" id="m3">0.00 kg</div>
       </div>
-      <div class="t-card">
-        <div class="t-lbl" id="k4">Circular Index</div>
-        <div class="t-val g" id="m4">95/100</div>
-        <div class="bar-track"><div class="bar-fill" id="idxBar"></div></div>
+      <div class="kpi">
+        <div class="kpi-t" id="k4">Circular Index</div>
+        <div class="kpi-n g" id="m4">95/100</div>
+        <div class="meter"><div class="meter-fill" id="idxBar"></div></div>
       </div>
     </div>
 
-    <div class="console">
-      <div class="search-wrap">
+    <div class="panel">
+      <div class="search-row">
         <input id="qBox" class="search-in" type="text" placeholder="Filter by item or state (e.g. bottle, torn shirt, box, cable, peel)..." oninput="filterIn(this.value)" />
       </div>
 
-      <div class="sec-tag" id="s1">01 // Item Stream</div>
-      <div class="opts" id="itemNodes"></div>
+      <div class="sec-h" id="s1">01 // Item Stream</div>
+      <div class="grid" id="itemNodes"></div>
 
-      <div class="sec-tag" style="margin-top:16px;" id="s2">02 // Condition State</div>
-      <div class="opts" id="condNodes"></div>
+      <div class="sec-h" style="margin-top:16px;" id="s2">02 // Condition State</div>
+      <div class="grid" id="condNodes"></div>
 
-      <div class="engine-out" id="outPanel"></div>
+      <div class="stage" id="outPanel"></div>
     </div>
 
-    <div class="console">
+    <div class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div class="sec-tag" style="margin-bottom:0;" id="s3">03 // Execution Log</div>
-        <button class="btn-alt" style="padding:6px 12px; font-size:0.78rem;" onclick="wipeLog()" id="wipeBtn">Clear</button>
+        <div class="sec-h" style="margin-bottom:0;" id="s3">03 // Execution Log</div>
+        <button class="btn-sec" style="padding:6px 12px; font-size:0.78rem;" onclick="wipeLog()" id="wipeBtn">Clear</button>
       </div>
       <div id="logFeed">
-        <div class="log-line"><span class="mut" id="emptyNote">Standby: click "Mark Sorted" to record diversion telemetry.</span></div>
+        <div class="entry"><span class="mut" id="emptyNote">Standby: click "Mark Sorted" or "Sample Batch" to record diversion telemetry.</span></div>
       </div>
     </div>
   </div>
@@ -268,9 +301,9 @@
 
     function flipLang() {
       lang = lang === "en" ? "hi" : "en";
-      document.getElementById("sub").textContent = lang === "en"
-        ? "Futuristic Waste & Mis-Sort Decision Engine — evaluates circular score, compares right vs. wrong routes, and logs real-time impact."
-        : "फ्यूचरिस्टिक वेस्ट व मिस-सॉर्ट डिसीज़न इंजन — सर्कुलर स्कोर, सही बनाम ग़लत रास्ते और लाइव इम्पैक्ट ट्रैकिंग।";
+      document.getElementById("sub").innerHTML = lang === "en"
+        ? "Stop contamination <em>before</em> the bin — real-time Circular Index, right vs. wrong disposal impact, and instant bilingual decision support."
+        : "बिन से <em>पहले</em> मिलावट रोकें — सर्कुलर इंडेक्स, सही बनाम ग़लत रास्ते का असर और तुरंत हिंदी/इंग्लिश डिसीज़न सपोर्ट।";
       document.getElementById("k1").textContent = lang === "en" ? "Sorted Units" : "सॉर्टेड आइटम";
       document.getElementById("k2").textContent = lang === "en" ? "Waste Diverted" : "कचरा बचाया";
       document.getElementById("k3").textContent = lang === "en" ? "CO2 Prevented" : "CO2 बचत";
@@ -310,12 +343,23 @@
       render();
     }
 
+    function seedBatch() {
+      wipeLog();
+      const sample = [["clothes","good"],["ewaste","broken"],["cardboard","good"]];
+      sample.forEach(([it, cd]) => {
+        selItem = it;
+        selCond = cd;
+        render();
+        execSort("Batch loaded");
+      });
+    }
+
     function render() {
       document.getElementById("itemNodes").innerHTML = ITEMS.map(i =>
-        `<button class="node-btn ${i.id === selItem ? "active" : ""}" onclick="selItem='${i.id}';render()">${lang === "en" ? i.en : i.hi}</button>`
+        `<button class="choice ${i.id === selItem ? "active" : ""}" onclick="selItem='${i.id}';render()">${lang === "en" ? i.en : i.hi}</button>`
       ).join("");
       document.getElementById("condNodes").innerHTML = CONDS.map(c =>
-        `<button class="node-btn ${c.id === selCond ? "active" : ""}" onclick="selCond='${c.id}';render()">${lang === "en" ? c.en : c.hi}</button>`
+        `<button class="choice ${c.id === selCond ? "active" : ""}" onclick="selCond='${c.id}';render()">${lang === "en" ? c.en : c.hi}</button>`
       ).join("");
 
       const item = ITEMS.find(i => i.id === selItem);
@@ -325,27 +369,27 @@
       document.getElementById("idxBar").style.width = `${cond.score}%`;
 
       document.getElementById("outPanel").innerHTML = `
-        <div class="out-head">
-          <span class="cmd-badge ${r.tone}">${lang === "en" ? r.actEn : r.actHi}</span>
-          <div class="spec-pills">
+        <div class="stage-top">
+          <span class="action-pill ${r.tone}">${lang === "en" ? r.actEn : r.actHi}</span>
+          <div class="chips">
             <span>Mass: ~${item.kg.toFixed(2)} kg</span>
             <span>CO2: ~${item.co2.toFixed(2)} kg</span>
           </div>
         </div>
-        <div class="dual">
-          <div class="box-ok"><strong>${lang === "en" ? "OPTIMAL ROUTE:" : "सही कदम:"}</strong><br/>${lang === "en" ? r.okEn : r.okHi}</div>
-          <div class="box-err"><strong>${lang === "en" ? "MIS-SORT RISK:" : "ग़लत सॉर्टिंग जोखिम:"}</strong><br/>${lang === "en" ? r.errEn : r.errHi}</div>
+        <div class="split">
+          <div class="good-box"><strong>${lang === "en" ? "OPTIMAL ROUTE:" : "सही कदम:"}</strong><br/>${lang === "en" ? r.okEn : r.okHi}</div>
+          <div class="bad-box"><strong>${lang === "en" ? "MIS-SORT RISK:" : "ग़लत सॉर्टिंग जोखिम:"}</strong><br/>${lang === "en" ? r.errEn : r.errHi}</div>
         </div>
-        <ul class="steps">${(lang === "en" ? r.stepsEn : r.stepsHi).map(s => `<li>${s}</li>`).join("")}</ul>
-        <div class="bar-act">
-          <button class="btn-exec" onclick="execSort()">+ ${lang === "en" ? "Mark Sorted" : "सॉर्टेड मार्क करें"}</button>
-          <button class="btn-alt" onclick="copyCmd()">${lang === "en" ? "Copy Output" : "आउटपुट कॉपी करें"}</button>
-          <span class="ack" id="ackMsg"></span>
+        <ul class="bullets">${(lang === "en" ? r.stepsEn : r.stepsHi).map(s => `<li>${s}</li>`).join("")}</ul>
+        <div class="foot-bar">
+          <button class="btn-main" onclick="execSort()">+ ${lang === "en" ? "Mark Sorted" : "सॉर्टेड मार्क करें"}</button>
+          <button class="btn-sec" onclick="copyCmd()">${lang === "en" ? "Copy Output" : "आउटपुट कॉपी करें"}</button>
+          <span class="ping" id="ackMsg"></span>
         </div>
       `;
     }
 
-    function execSort() {
+    function execSort(customNote) {
       const item = ITEMS.find(i => i.id === selItem);
       const r = RULES[`${selItem}-${selCond}`];
       cnt += 1;
@@ -358,10 +402,11 @@
       const feed = document.getElementById("logFeed");
       if (cnt === 1) feed.innerHTML = "";
       const row = document.createElement("div");
-      row.className = "log-line";
+      row.className = "entry";
       row.innerHTML = `<span>${lang === "en" ? item.en : item.hi} -> <strong>${lang === "en" ? r.actEn : r.actHi}</strong></span><span class="mut">+${item.kg.toFixed(2)} kg | +${item.co2.toFixed(2)} kg CO2</span>`;
       feed.prepend(row);
-      document.getElementById("ackMsg").textContent = lang === "en" ? "Recorded!" : "रिकॉर्ड हो गया!";
+      const ack = document.getElementById("ackMsg");
+      if (ack) ack.textContent = customNote || (lang === "en" ? "Recorded!" : "रिकॉर्ड हो गया!");
     }
 
     function copyCmd() {
@@ -377,12 +422,10 @@
       document.getElementById("m1").textContent = "0";
       document.getElementById("m2").textContent = "0.00 kg";
       document.getElementById("m3").textContent = "0.00 kg";
-      document.getElementById("logFeed").innerHTML = `<div class="log-line"><span class="mut">${lang === "en" ? 'Standby: click "Mark Sorted" to record diversion telemetry.' : 'तैयार: इम्पैक्ट देखने के लिए "सॉर्टेड मार्क करें" दबाएँ।'}</span></div>`;
+      document.getElementById("logFeed").innerHTML = `<div class="entry"><span class="mut">${lang === "en" ? 'Standby: click "Mark Sorted" or "Sample Batch" to record diversion telemetry.' : 'तैयार: "सॉर्टेड मार्क करें" या "Sample Batch" दबाएँ।'}</span></div>`;
     }
 
     render();
   </script>
 </body>
 </html>
-
-
