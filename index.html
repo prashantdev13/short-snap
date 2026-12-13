@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SortSnap — Smart Waste & Reuse Helper</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+    .box { max-width: 720px; margin: 0 auto; background: #1e293b; padding: 24px; border-radius: 16px; }
+    h1 { margin-top: 0; font-size: 1.6rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    button { padding: 10px 14px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; cursor: pointer; }
+    button.active { background: #22c55e; color: #052e16; border-color: #22c55e; font-weight: 700; }
+    .card { background: #0f172a; padding: 16px; border-radius: 12px; margin-top: 16px; border-left: 4px solid #22c55e; }
+    .stats { margin-top: 16px; color: #94a3b8; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>SortSnap</h1>
+    <p>Item aur condition chuno—turant reuse, donate, scrap ya compost ka action milega.</p>
+    <div><strong>1. Item:</strong></div>
+    <div class="row" id="items"></div>
+    <div><strong>2. Condition:</strong></div>
+    <div class="row" id="conds"></div>
+    <div class="card" id="output"></div>
+    <div class="stats" id="stats">Sorted: 0 | Est. Waste Saved: 0.0 kg</div>
+  </div>
+  <script>
+    const items = [
+      { id: "plastic", name: "Plastic Bottle", kg: 0.25 },
+      { id: "clothes", name: "Old Clothes", kg: 0.6 },
+      { id: "ewaste", name: "E-Waste / Cable", kg: 0.35 },
+      { id: "cardboard", name: "Cardboard / Box", kg: 0.4 }
+    ];
+    const conds = [
+      { id: "good", name: "Clean / Usable" },
+      { id: "broken", name: "Broken / Worn" },
+      { id: "dirty", name: "Dirty / Mixed" }
+    ];
+    const guide = {
+      "plastic-good": ["REUSE FIRST", "Paani ya saman rakhne/planter ke liye dobara use karo."],
+      "plastic-broken": ["RECYCLE / SCRAP", "Saaf karke kabadi ya recycling bin mein daalo."],
+      "plastic-dirty": ["WASH OR SEPARATE", "Oil/food residue hatakar hi sort karo."],
+      "clothes-good": ["DONATE", "Dhulakar kisi zarooratmand ya local drive mein do."],
+      "clothes-broken": ["CLEANING RAG", "Kapda kaat kar ghar ya bike saaf karne mein lagao."],
+      "clothes-dirty": ["WASH FIRST", "Pehle dhokar check karo, warna alag rakho."],
+      "ewaste-good": ["REUSE / SHARE", "Kaam kar raha hai toh kisi zaroorat wale ko do."],
+      "ewaste-broken": ["E-WASTE DROP-OFF", "Aam kachre mein mat phenko; e-waste point par do."],
+      "ewaste-dirty": ["WIPE DRY & E-WASTE", "Sukhe kapde se saaf karke e-waste mein daalo."],
+      "cardboard-good": ["REUSE BOX", "Saman rakhne ya parcel mein dobara kaam lo."],
+      "cardboard-broken": ["FLATTEN & RECYCLE", "Daba kar flat karo taaki jagah bache."],
+      "cardboard-dirty": ["TEAR CLEAN PART", "Gila/tel wala hissa alag karo, saaf hissa recycle karo."]
+    };
+    let selItem = "plastic", selCond = "good", count = 0, saved = 0;
+    function render() {
+      document.getElementById("items").innerHTML = items.map(i => `<button class="${i.id === selItem ? "active" : ""}" onclick="selItem='${i.id}';render()">${i.name}</button>`).join("");
+      document.getElementById("conds").innerHTML = conds.map(c => `<button class="${c.id === selCond ? "active" : ""}" onclick="selCond='${c.id}';render()">${c.name}</button>`).join("");
+      const [action, tip] = guide[`${selItem}-${selCond}`];
+      const itemObj = items.find(i => i.id === selItem);
+      document.getElementById("output").innerHTML = `<strong>Action: ${action}</strong> (~${itemObj.kg} kg)<br/><br/>${tip}<br/><br/><button class="active" onclick="markSorted(${itemObj.kg})">Mark Sorted</button>`;
+    }
+    function markSorted(kg) {
+      count += 1; saved = +(saved + kg).toFixed(2);
+      document.getElementById("stats").textContent = `Sorted: ${count} | Est. Waste Saved: ${saved.toFixed(1)} kg`;
+    }
+    render();
+  </script>
+</body>
+</html>
