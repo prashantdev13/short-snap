@@ -3,214 +3,231 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShortSnap — Circular Waste & Mis-Sort Simulator</title>
+  <title>ShortSnap // Circular Command Engine</title>
   <style>
     :root {
-      --bg: #050913;
-      --panel: #0c1426;
-      --card: #121e36;
-      --card-hi: #182848;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --green: #22c55e;
-      --green-bg: rgba(34, 197, 94, 0.14);
-      --cyan: #38bdf8;
-      --cyan-bg: rgba(56, 189, 248, 0.14);
-      --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.15);
-      --rose: #fb7185;
-      --rose-bg: rgba(251, 113, 133, 0.14);
-      --line: rgba(148, 163, 184, 0.16);
+      --bg: #04070f;
+      --grid: rgba(56, 189, 248, 0.06);
+      --panel: rgba(9, 15, 29, 0.92);
+      --card: rgba(14, 24, 46, 0.92);
+      --card-hi: rgba(20, 35, 66, 0.96);
+      --txt: #f1f5f9;
+      --mut: #94a3b8;
+      --neon-g: #00f59b;
+      --neon-c: #00d4ff;
+      --neon-a: #ffb020;
+      --neon-r: #ff4d6d;
+      --line: rgba(56, 189, 248, 0.22);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
     body {
-      background:
-        radial-gradient(circle at 86% 8%, rgba(34, 197, 94, 0.15), transparent 35%),
-        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 38%),
-        var(--bg);
-      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
+        radial-gradient(circle at 85% 8%, rgba(0, 245, 155, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 12%, rgba(0, 212, 255, 0.16), transparent 40%);
+      background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+      color: var(--txt);
       min-height: 100vh;
-      padding: 22px 14px 64px;
+      padding: 20px 14px 60px;
     }
-    .app { max-width: 980px; margin: 0 auto; }
-    .top {
-      background: linear-gradient(135deg, rgba(18, 30, 54, 0.96), rgba(12, 20, 38, 0.96));
+    .hud { max-width: 1000px; margin: 0 auto; }
+    .hud-top {
+      background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 20px 22px;
+      border-radius: 16px;
+      padding: 18px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
       margin-bottom: 14px;
+      box-shadow: 0 0 32px rgba(0, 212, 255, 0.08);
     }
-    .brand-line { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .mark {
-      width: 34px; height: 34px; border-radius: 10px;
+    .title-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .hex {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: linear-gradient(135deg, rgba(0, 245, 155, 0.22), rgba(0, 212, 255, 0.22));
+      border: 1px solid var(--neon-c);
+      color: var(--neon-g); font-weight: 900; font-size: 0.92rem;
       display: inline-flex; align-items: center; justify-content: center;
-      background: var(--green-bg); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4);
-      font-weight: 900; font-size: 1rem;
+      letter-spacing: 0.5px;
     }
-    .top h1 { font-size: 1.72rem; letter-spacing: -0.4px; }
-    .pill {
-      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.5px;
-      padding: 4px 10px; border-radius: 999px;
-      background: var(--cyan-bg); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.35);
+    .hud-top h1 { font-size: 1.65rem; letter-spacing: 0.4px; font-weight: 800; }
+    .tag {
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 6px;
+      background: rgba(0, 245, 155, 0.12); color: var(--neon-g);
+      border: 1px solid rgba(0, 245, 155, 0.35);
     }
-    .sub { color: var(--muted); font-size: 0.92rem; margin-top: 6px; max-width: 640px; line-height: 1.45; }
-    .actions-top { display: flex; flex-wrap: wrap; gap: 8px; }
-    .btn {
-      background: var(--card-hi); color: var(--text); border: 1px solid var(--line);
-      padding: 9px 13px; border-radius: 11px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    .hud-sub { color: var(--mut); font-size: 0.9rem; margin-top: 6px; max-width: 640px; line-height: 1.45; }
+    .ctrl-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ctrl-btn {
+      background: var(--card-hi); color: var(--txt); border: 1px solid var(--line);
+      padding: 8px 13px; border-radius: 9px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; transition: 0.15s ease;
     }
-    .btn:hover { border-color: var(--cyan); }
-    .kpis {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    .ctrl-btn:hover { border-color: var(--neon-c); box-shadow: 0 0 14px rgba(0, 212, 255, 0.2); }
+    .telemetry {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px; margin-bottom: 14px;
     }
-    .kpi {
-      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+    .t-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
     }
-    .kpi-l { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
-    .kpi-v { font-size: 1.45rem; font-weight: 800; margin-top: 5px; color: var(--cyan); }
-    .kpi-v.g { color: #4ade80; }
-    .kpi-v.a { color: #fbbf24; }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-bottom: 14px;
+    .t-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--mut); font-weight: 700; }
+    .t-val { font-size: 1.42rem; font-weight: 800; margin-top: 5px; color: var(--neon-c); }
+    .t-val.g { color: var(--neon-g); }
+    .t-val.a { color: var(--neon-a); }
+    .bar-track {
+      width: 100%; height: 6px; border-radius: 99px; background: rgba(148, 163, 184, 0.16);
+      margin-top: 8px; overflow: hidden;
     }
-    .search-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .search {
-      flex: 1; min-width: 210px; background: var(--panel); border: 1px solid var(--line);
-      color: var(--text); padding: 10px 14px; border-radius: 12px; font-size: 0.9rem; outline: none;
+    .bar-fill {
+      height: 100%; width: 95%; background: linear-gradient(90deg, var(--neon-c), var(--neon-g));
+      transition: width 0.25s ease;
     }
-    .search:focus { border-color: var(--cyan); }
-    .sec-h {
-      font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
-      color: #cbd5e1; margin-bottom: 10px;
+    .console {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 14px;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; }
-    .opt {
-      background: var(--panel); color: var(--text); border: 1px solid var(--line);
-      border-radius: 12px; padding: 11px 12px; font-size: 0.88rem; font-weight: 600;
+    .search-wrap { margin-bottom: 16px; }
+    .search-in {
+      width: 100%; background: var(--panel); border: 1px solid var(--line); color: var(--txt);
+      padding: 11px 14px; border-radius: 10px; font-size: 0.9rem; outline: none;
+    }
+    .search-in:focus { border-color: var(--neon-c); box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.16); }
+    .sec-tag {
+      font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.9px;
+      color: var(--neon-c); margin-bottom: 10px;
+    }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; }
+    .node-btn {
+      background: var(--panel); color: var(--txt); border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px; padding: 11px 12px; font-size: 0.88rem; font-weight: 600;
       text-align: left; cursor: pointer; transition: 0.14s ease;
     }
-    .opt:hover { background: var(--card-hi); border-color: rgba(56, 189, 248, 0.45); }
-    .opt.active {
-      background: var(--green-bg); border-color: var(--green); color: #dcfce7;
-      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.3);
+    .node-btn:hover { background: var(--card-hi); border-color: var(--neon-c); }
+    .node-btn.active {
+      background: rgba(0, 245, 155, 0.12); border-color: var(--neon-g); color: #d1fae5;
+      box-shadow: 0 0 14px rgba(0, 245, 155, 0.16);
     }
-    .sim-box {
-      margin-top: 18px; background: var(--panel); border: 1px solid rgba(34, 197, 94, 0.3);
-      border-radius: 16px; padding: 18px;
+    .engine-out {
+      margin-top: 18px; background: var(--panel); border: 1px solid rgba(0, 245, 155, 0.32);
+      border-radius: 14px; padding: 18px;
     }
-    .sim-head {
+    .out-head {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;
     }
-    .act-badge {
-      font-size: 0.96rem; font-weight: 800; padding: 7px 14px; border-radius: 10px;
-      background: var(--green-bg); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35);
+    .cmd-badge {
+      font-size: 0.94rem; font-weight: 800; letter-spacing: 0.4px;
+      padding: 7px 14px; border-radius: 8px;
+      background: rgba(0, 245, 155, 0.14); color: var(--neon-g); border: 1px solid rgba(0, 245, 155, 0.38);
     }
-    .act-badge.cyan { background: var(--cyan-bg); color: #bae6fd; border-color: rgba(56, 189, 248, 0.35); }
-    .act-badge.amber { background: var(--amber-bg); color: #fde68a; border-color: rgba(245, 158, 11, 0.35); }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.8rem; }
-    .pills span { background: var(--card); border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px; color: #cbd5e1; font-weight: 600; }
-    .compare {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 12px 0 14px;
+    .cmd-badge.c { background: rgba(0, 212, 255, 0.14); color: var(--neon-c); border-color: rgba(0, 212, 255, 0.38); }
+    .cmd-badge.a { background: rgba(255, 176, 32, 0.15); color: var(--neon-a); border-color: rgba(255, 176, 32, 0.4); }
+    .spec-pills { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; }
+    .spec-pills span {
+      background: var(--card); border: 1px solid var(--line); padding: 5px 10px; border-radius: 6px; color: #cbd5e1; font-weight: 600;
     }
-    .path-good {
-      background: var(--green-bg); border: 1px solid rgba(34, 197, 94, 0.32); border-radius: 12px; padding: 12px; font-size: 0.86rem; color: #dcfce7;
+    .dual { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 12px 0 14px; }
+    .box-ok {
+      background: rgba(0, 245, 155, 0.09); border: 1px solid rgba(0, 245, 155, 0.3);
+      border-radius: 10px; padding: 12px; font-size: 0.85rem; color: #d1fae5; line-height: 1.45;
     }
-    .path-bad {
-      background: var(--rose-bg); border: 1px solid rgba(251, 113, 133, 0.32); border-radius: 12px; padding: 12px; font-size: 0.86rem; color: #fecdd3;
+    .box-err {
+      background: rgba(255, 77, 109, 0.1); border: 1px solid rgba(255, 77, 109, 0.35);
+      border-radius: 10px; padding: 12px; font-size: 0.85rem; color: #ffe4e6; line-height: 1.45;
     }
     .steps { list-style: none; display: grid; gap: 6px; margin-bottom: 16px; }
-    .steps li { font-size: 0.88rem; color: #cbd5e1; padding-left: 18px; position: relative; }
-    .steps li::before { content: ">"; position: absolute; left: 0; color: var(--green); font-weight: 900; }
-    .cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .go {
-      background: var(--green); color: #052e16; border: none; padding: 10px 16px;
-      border-radius: 11px; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+    .steps li { font-size: 0.87rem; color: #cbd5e1; padding-left: 18px; position: relative; }
+    .steps li::before { content: "//"; position: absolute; left: 0; color: var(--neon-c); font-weight: 800; }
+    .bar-act { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-exec {
+      background: var(--neon-g); color: #031910; border: none; padding: 10px 16px;
+      border-radius: 9px; font-weight: 800; font-size: 0.86rem; cursor: pointer;
     }
-    .ghost {
-      background: transparent; color: var(--text); border: 1px solid var(--line);
-      padding: 10px 14px; border-radius: 11px; font-weight: 600; font-size: 0.86rem; cursor: pointer;
+    .btn-alt {
+      background: transparent; color: var(--txt); border: 1px solid var(--line);
+      padding: 10px 14px; border-radius: 9px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
     }
-    .ghost:hover { background: rgba(255,255,255,0.04); }
-    .status { font-size: 0.8rem; color: #86efac; font-weight: 700; }
-    .pitch-box {
-      display: none; margin-top: 14px; background: var(--card-hi); border: 1px dashed rgba(56, 189, 248, 0.5);
-      border-radius: 14px; padding: 14px; font-size: 0.88rem; line-height: 1.55; color: #e2e8f0;
+    .btn-alt:hover { border-color: var(--neon-c); }
+    .ack { font-size: 0.8rem; color: var(--neon-g); font-weight: 700; }
+    .brief {
+      display: none; margin-bottom: 14px; background: var(--card-hi); border: 1px dashed var(--neon-c);
+      border-radius: 14px; padding: 14px 16px; font-size: 0.88rem; line-height: 1.55; color: #e2e8f0;
     }
-    .log-row {
-      background: var(--panel); border: 1px solid var(--line); padding: 10px 14px; border-radius: 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.86rem;
+    .log-line {
+      background: var(--panel); border: 1px solid var(--line); padding: 10px 14px; border-radius: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.85rem;
     }
-    .muted { color: var(--muted); font-size: 0.8rem; }
+    .mut { color: var(--mut); font-size: 0.78rem; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="top">
+  <div class="hud">
+    <div class="hud-top">
       <div>
-        <div class="brand-line">
-          <span class="mark">SS</span>
+        <div class="title-wrap">
+          <span class="hex">SS</span>
           <h1>ShortSnap</h1>
-          <span class="pill">ARBITER HACKS V1 // UNIQUE EDGE</span>
+          <span class="tag">ARBITER HACKS V1 // CIRCULAR HUD</span>
         </div>
-        <p class="sub" id="sub">Mis-Sort & Circular Decision Simulator — compares right vs. wrong disposal paths, scores circular potential, and tracks live batch impact.</p>
+        <p class="hud-sub" id="sub">Futuristic Waste & Mis-Sort Decision Engine — evaluates circular score, compares right vs. wrong routes, and logs real-time impact.</p>
       </div>
-      <div class="actions-top">
-        <button class="btn" onclick="nextDemo()">Demo Scenario</button>
-        <button class="btn" onclick="togglePitch()" id="pitchBtn">Judge Brief</button>
-        <button class="btn" onclick="toggleLang()">HI / EN</button>
-      </div>
-    </div>
-
-    <div class="pitch-box" id="pitchBox">
-      <strong>30-Sec Judge Brief (ShortSnap):</strong> Most waste tools only label bins. ShortSnap acts as a <em>pre-bin decision simulator</em>—it scores circular value (Reuse > Donate > Recycle/Compost), shows the exact cost of mis-sorting/contamination, and builds a live household diversion log with zero setup.
-    </div>
-
-    <div class="kpis">
-      <div class="kpi">
-        <div class="kpi-l" id="l1">Items Sorted</div>
-        <div class="kpi-v g" id="v1">0</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-l" id="l2">Waste Diverted</div>
-        <div class="kpi-v" id="v2">0.00 kg</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-l" id="l3">CO2 Prevented</div>
-        <div class="kpi-v a" id="v3">0.00 kg</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-l" id="l4">Circular Score</div>
-        <div class="kpi-v g" id="v4">95/100</div>
+      <div class="ctrl-bar">
+        <button class="ctrl-btn" onclick="cycleCase()">Run Demo</button>
+        <button class="ctrl-btn" onclick="toggleBrief()">Judge Brief</button>
+        <button class="ctrl-btn" onclick="flipLang()">HI / EN</button>
       </div>
     </div>
 
-    <div class="card">
-      <div class="search-row">
-        <input id="qInput" class="search" type="text" placeholder="Type any item or state (e.g. bottle, torn shirt, box, cable, peel)..." oninput="searchItem(this.value)" />
-      </div>
-
-      <div class="sec-h" id="h1">1. Select Item</div>
-      <div class="grid" id="itemGrid"></div>
-
-      <div class="sec-h" style="margin-top:16px;" id="h2">2. Select Condition</div>
-      <div class="grid" id="condGrid"></div>
-
-      <div class="sim-box" id="simBox"></div>
+    <div class="brief" id="briefBox">
+      <strong>ShortSnap Command Pitch:</strong> Instead of static bin labels, ShortSnap computes a real-time <em>Circular Score</em>, highlights <em>Mis-Sort Contamination</em> before disposal happens, and tracks batch weight + CO2 savings in one zero-dependency interface.
     </div>
 
-    <div class="card">
+    <div class="telemetry">
+      <div class="t-card">
+        <div class="t-lbl" id="k1">Sorted Units</div>
+        <div class="t-val g" id="m1">0</div>
+      </div>
+      <div class="t-card">
+        <div class="t-lbl" id="k2">Waste Diverted</div>
+        <div class="t-val" id="m2">0.00 kg</div>
+      </div>
+      <div class="t-card">
+        <div class="t-lbl" id="k3">CO2 Prevented</div>
+        <div class="t-val a" id="m3">0.00 kg</div>
+      </div>
+      <div class="t-card">
+        <div class="t-lbl" id="k4">Circular Index</div>
+        <div class="t-val g" id="m4">95/100</div>
+        <div class="bar-track"><div class="bar-fill" id="idxBar"></div></div>
+      </div>
+    </div>
+
+    <div class="console">
+      <div class="search-wrap">
+        <input id="qBox" class="search-in" type="text" placeholder="Filter by item or state (e.g. bottle, torn shirt, box, cable, peel)..." oninput="filterIn(this.value)" />
+      </div>
+
+      <div class="sec-tag" id="s1">01 // Item Stream</div>
+      <div class="opts" id="itemNodes"></div>
+
+      <div class="sec-tag" style="margin-top:16px;" id="s2">02 // Condition State</div>
+      <div class="opts" id="condNodes"></div>
+
+      <div class="engine-out" id="outPanel"></div>
+    </div>
+
+    <div class="console">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div class="sec-h" style="margin-bottom:0;" id="h3">Batch Diversion Log</div>
-        <button class="ghost" style="padding:6px 12px; font-size:0.78rem;" onclick="resetLog()" id="rstBtn">Reset</button>
+        <div class="sec-tag" style="margin-bottom:0;" id="s3">03 // Execution Log</div>
+        <button class="btn-alt" style="padding:6px 12px; font-size:0.78rem;" onclick="wipeLog()" id="wipeBtn">Clear</button>
       </div>
-      <div id="logBox">
-        <div class="log-row"><span class="muted" id="emptyTxt">No items logged yet. Click "Mark Sorted" to simulate batch impact.</span></div>
+      <div id="logFeed">
+        <div class="log-line"><span class="mut" id="emptyNote">Standby: click "Mark Sorted" to record diversion telemetry.</span></div>
       </div>
     </div>
   </div>
@@ -218,8 +235,8 @@
   <script>
     const ITEMS = [
       { id: "plastic", en: "[PLASTIC] Bottle / Jar", hi: "[प्लास्टिक] बोतल / जार", kg: 0.25, co2: 0.45, keys: ["plastic","bottle","jar","pet","bag","container"] },
-      { id: "clothes", en: "[CLOTHES] Garment / Rag", hi: "[कपड़े] कपड़ा / फ़ैब्रिक", kg: 0.60, co2: 2.10, keys: ["cloth","clothes","shirt","jeans","fabric","rag","towel"] },
-      { id: "cardboard", en: "[PAPER] Box / Carton", hi: "[कागज़] गत्ता / बॉक्स", kg: 0.40, co2: 0.55, keys: ["box","cardboard","paper","carton","book","parcel"] },
+      { id: "clothes", en: "[TEXTILE] Garment / Rag", hi: "[कपड़े] कपड़ा / फ़ैब्रिक", kg: 0.60, co2: 2.10, keys: ["cloth","clothes","shirt","jeans","fabric","rag","towel"] },
+      { id: "cardboard", en: "[FIBER] Box / Carton", hi: "[कागज़] गत्ता / बॉक्स", kg: 0.40, co2: 0.55, keys: ["box","cardboard","paper","carton","book","parcel"] },
       { id: "ewaste", en: "[E-WASTE] Cable / Gear", hi: "[ई-वेस्ट] केबल / डिवाइस", kg: 0.35, co2: 1.40, keys: ["wire","cable","charger","phone","battery","ewaste","e-waste"] },
       { id: "food", en: "[ORGANIC] Food / Scraps", hi: "[जैविक] खाना / छिलके", kg: 0.50, co2: 0.65, keys: ["food","peel","fruit","vegetable","leftover","tea","compost"] }
     ];
@@ -229,51 +246,51 @@
       { id: "dirty", en: "[MIXED] Dirty / Oily", hi: "[मिला हुआ] गंदा/तेल", score: 55 }
     ];
     const RULES = {
-      "plastic-good": { tone: "", actEn: "REUSE FIRST", actHi: "पहले रीयूज़ करें", rightEn: "Reuse as storage/planter first; extends lifecycle before recycling.", rightHi: "स्टोरेज या पौधों के लिए रीयूज़ करें; रीसायकल से पहले लाइफ बढ़ाता है।", wrongEn: "Single-use discard wastes embodied energy and adds volume.", wrongHi: "सीधे फेंकने से एनर्जी और स्पेस दोनों का नुकसान होता है।", stepsEn: ["Rinse and dry before storing or sorting.", "Keep caps sorted per local recycler guidance."], stepsHi: ["रखने या सॉर्ट करने से पहले धोकर सुखा लें।", "लोकल कबाड़ी/रीसायकलर के हिसाब से अलग रखें।"] },
-      "plastic-broken": { tone: "cyan", actEn: "CLEAN & RECYCLE / SCRAP", actHi: "साफ़ करके रीसायकल / कबाड़", rightEn: "Dry sorting keeps polymer value intact for scrap/recycling.", rightHi: "सूखा रखने से रीसायकलिंग/स्क्रैप वैल्यू बनी रहती है।", wrongEn: "Mixing with wet trash lowers recovery and adds landfill load.", wrongHi: "गीले कचरे में मिलाने से रीसायकलिंग मुश्किल होती है।", stepsEn: ["Keep dry and separate from wet waste.", "Group rigid plastics together for easy pickup."], stepsHi: ["गीले कचरे से अलग और सूखा रखें।", "मजबूत प्लास्टिक को एक साथ रखें।"] },
-      "plastic-dirty": { tone: "amber", actEn: "WASH OR SEPARATE", actHi: "धोएँ या अलग रखें", rightEn: "Pre-cleaning stops food/oil residue from spoiling clean batches.", rightHi: "हल्की सफ़ाई से तेल/खाने की गंदगी बाकी सामान को खराब नहीं करती।", wrongEn: "Greasy items can contaminate clean recyclable loads.", wrongHi: "चिकनाई/तेल लगा सामान साफ़ लॉट को गंदा कर सकता है।", stepsEn: ["Wipe heavy grease first to save water.", "Rinse lightly if routing to recycling."], stepsHi: ["पानी बचाने के लिए अतिरिक्त तेल पहले पोंछ लें।", "रीसायकल करना हो तो हल्का धो लें।"] },
-      "clothes-good": { tone: "", actEn: "DONATE OR SWAP", actHi: "दान करें या शेयर करें", rightEn: "High circular impact—keeps wearable textiles in active use.", rightHi: "सबसे ज़्यादा असर—पहनने लायक कपड़े दूसरों के काम आते हैं।", wrongEn: "Dumping usable garments wastes high textile water/carbon footprint.", wrongHi: "काम के कपड़े फेंकने से पानी और कार्बन दोनों की बर्बादी होती है।", stepsEn: ["Wash, dry, and fold neatly.", "Separate wearable basics from worn items."], stepsHi: ["धोकर, सुखाकर और तय करके रखें।", "पहनने लायक और पुराने कपड़े अलग रखें।"] },
-      "clothes-broken": { tone: "cyan", actEn: "MAKE CLEANING RAGS", actHi: "सफ़ाई के कपड़े बनाएँ", rightEn: "Turns worn fabric into reusable wiping cloths instead of trash.", rightHi: "पुराने कपड़े को पोंछने/सफ़ाई के काम में लाएँ।", wrongEn: "Throwing cotton straight away misses easy household utility.", wrongHi: "सूती कपड़ा सीधे फेंकने से घरेलू काम का फ़ायदा छूटता है।", stepsEn: ["Cut into handy squares for daily wiping.", "Keep soft cotton separate for spills."], stepsHi: ["पोंछने के हिसाब से छोटे टुकड़ों में काट लें।", "सूती कपड़ा अलग रखें ताकि सोखने की क्षमता बनी रहे।"] },
-      "clothes-dirty": { tone: "amber", actEn: "WASH OR ISOLATE", actHi: "धोएँ या अलग रखें", rightEn: "Isolating damp/stained fabric prevents odor and cross-contamination.", rightHi: "गीले या दाग वाले कपड़े अलग रखने से बदबू व गंदगी नहीं फैलती।", wrongEn: "Sealing damp cloth in closed bags triggers odor and mold.", wrongHi: "गीले कपड़े बंद थैली में रखने से बदबू व फंगस बनती है।", stepsEn: ["Air out damp cloth first.", "Use heavily stained cloth only for rough utility."], stepsHi: ["नमी हो तो पहले हवा में सुखा लें।", "ज़्यादा दाग वाले कपड़े सिर्फ़ रफ़ काम में लें।"] },
-      "cardboard-good": { tone: "", actEn: "REUSE BOX OR FLATTEN", actHi: "बॉक्स रीयूज़ करें या फ़्लैट करें", rightEn: "Reusing sturdy boxes or flattening saves space and packaging cost.", rightHi: "मजबूत बॉक्स रीयूज़ करने या फ़्लैट करने से जगह व लागत बचती है।", wrongEn: "Bulky unflattened boxes waste storage and transport space.", wrongHi: "बिना दबाए बड़े बॉक्स रखने से जगह और ढुलाई दोनों बढ़ती हैं।", stepsEn: ["Remove extra tape or labels if reusing.", "Fold flat to save storage space."], stepsHi: ["दोबारा इस्तेमाल करना हो तो एक्स्ट्रा टेप हटाएँ।", "जगह बचाने के लिए मोड़कर फ़्लैट कर दें।"] },
-      "cardboard-broken": { tone: "cyan", actEn: "FLATTEN FOR RECYCLING", actHi: "फ़्लैट करके रीसायकल करें", rightEn: "Flattening crushed boxes keeps dry fiber clean and compact.", rightHi: "दबे गत्तों को फ़्लैट करने से सूखा फ़ाइबर कम जगह लेता है।", wrongEn: "Leaving hollow boxes intact wastes bin capacity.", wrongHi: "खाली डिब्बे बिना दबाए छोड़ने से बिन जल्दी भरता है।", stepsEn: ["Flatten along natural creases.", "Use clean scraps as inner padding."], stepsHi: ["प्राकृतिक मोड़ से दबाकर सपाट करें।", "साफ़ टुकड़ों को पैकिंग में कुशन की तरह रखें।"] },
-      "cardboard-dirty": { tone: "amber", actEn: "KEEP CLEAN PART ONLY", actHi: "सिर्फ़ साफ़ हिस्सा अलग करें", rightEn: "Separating clean dry board protects recyclable paper quality.", rightHi: "साफ़ और सूखा हिस्सा अलग करने से रीसायकलिंग सही रहती है।", wrongEn: "Grease-soaked cardboard can ruin clean paper batches.", wrongHi: "तेल/चिकनाई लगा गत्ता साफ़ कागज़ को खराब कर सकता है।", stepsEn: ["Tear away clean dry sections for recycling.", "Keep oily parts out of dry paper bins."], stepsHi: ["सूखा और साफ़ हिस्सा अलग फाड़ें।", "तेल वाला हिस्सा सूखे कागज़ से दूर रखें।"] },
-      "ewaste-good": { tone: "", actEn: "REUSE / SHARE GEAR", actHi: "चलता सामान रीयूज़ / शेयर करें", rightEn: "Reusing working cables/gear avoids new manufacturing emissions.", rightHi: "चलते केबल या डिवाइस के इस्तेमाल से नया उत्पादन कम होता है।", wrongEn: "Buying duplicates or discarding working parts wastes resources.", wrongHi: "चलता सामान फेंकने या डुप्लीकेट लेने से संसाधन बर्बाद होते हैं।", stepsEn: ["Test and label working cables.", "Wipe personal data before passing devices."], stepsHi: ["सही केबल पर लेबल लगाएँ।", "डिवाइस देने से पहले पर्सनल डेटा हटाएँ।"] },
-      "ewaste-broken": { tone: "amber", actEn: "E-WASTE DROP-OFF", actHi: "ई-वेस्ट पॉइंट पर दें", rightEn: "Safe e-waste routing handles hazardous/metal parts responsibly.", rightHi: "ई-वेस्ट माध्यम से देने पर हानिकारक/धातु हिस्से सुरक्षित रहते हैं।", wrongEn: "Putting e-waste or batteries in general trash creates hazard risk.", wrongHi: "आम कचरे या बैटरी को यूं ही फेंकने से सुरक्षा ख़तरा होता है।", stepsEn: ["Store small e-waste safely in one box.", "Hand over at authorized e-waste collection points."], stepsHi: ["छोटा ई-वेस्ट एक सुरक्षित डिब्बे में इकट्ठा करें।", "सही ई-वेस्ट कलेक्शन पॉइंट पर दें।"] },
-      "ewaste-dirty": { tone: "amber", actEn: "WIPE DRY & E-WASTE", actHi: "सूखा पोंछकर ई-वेस्ट में दें", rightEn: "Dry wiping keeps e-waste safe and clean for proper handling.", rightHi: "सूखे कपड़े से पोंछने पर ई-वेस्ट सुरक्षित व साफ़ रहता है।", wrongEn: "Using liquid/wet cloth on electrical parts is unsafe.", wrongHi: "इलेक्ट्रिकल हिस्से पर गीला कपड़ा लगाना ख़तरनाक हो सकता है।", stepsEn: ["Ensure cable/device is unplugged and dry.", "Keep separate from household organic waste."], stepsHi: ["सामान अनप्लग और सूखा हो तभी छुएँ।", "घरेलू गीले कचरे से अलग रखें।"] },
-      "food-good": { tone: "", actEn: "STORE & CONSUME / SHARE", actHi: "सही से रखें और इस्तेमाल करें", rightEn: "Consuming or sharing safe food prevents avoidable waste.", rightHi: "सुरक्षित खाने को सही से इस्तेमाल या शेयर करने से बर्बादी रुकती है।", wrongEn: "Letting safe food spoil wastes nutrients and money.", wrongHi: "सही खाना खराब होने देने से समय और संसाधन दोनों जाते हैं।", stepsEn: ["Store in airtight containers.", "Use older safe leftovers first."], stepsHi: ["एयरटाइट कंटेनर में रखें।", "पुराना सुरक्षित बचा खाना पहले इस्तेमाल करें।"] },
-      "food-broken": { tone: "cyan", actEn: "COMPOST ORGANIC SCRAPS", actHi: "जैविक कचरे की खाद", rightEn: "Composting organic scraps turns waste into soil value.", rightHi: "जैविक छिलके/कचरे से खाद बनाने पर बेहतर उपयोग होता है।", wrongEn: "Mixing plastics/wrappers into organics ruins compost quality.", wrongHi: "जैविक कचरे में प्लास्टिक या रैपर जाने से खाद खराब होती है।", stepsEn: ["Separate pure organic peels/scraps.", "Chop larger pieces for faster breakdown."], stepsHi: ["साफ़ छिलके और जैविक हिस्सा अलग करें।", "बड़े टुकड़ों को छोटा काटें।"] },
-      "food-dirty": { tone: "amber", actEn: "WET / ORGANIC BIN", actHi: "गीला / जैविक कचरा बिन", rightEn: "Keeping wet waste in its own stream avoids dry-waste spoilage.", rightHi: "गीले कचरे को अलग रखने से सूखा कचरा खराब नहीं होता।", wrongEn: "Mixing wet food with dry paper or e-waste ruins sorting.", wrongHi: "गीले खाने को सूखे कागज़ या ई-वेस्ट में मिलाने से छँटाई बिगड़ती है।", stepsEn: ["Drain excess liquid before disposal.", "Empty small bins regularly."], stepsHi: ["अतिरिक्त पानी निकालकर डालें।", "छोटा बिन समय-समय पर खाली करते रहें।"] }
+      "plastic-good": { tone: "", actEn: "REUSE FIRST", actHi: "पहले रीयूज़ करें", okEn: "Reuse as storage/planter first; extends lifecycle before recycling.", okHi: "स्टोरेज या पौधों के लिए रीयूज़ करें; रीसायकल से पहले लाइफ बढ़ाता है।", errEn: "Immediate discard wastes embodied energy and adds volume.", errHi: "सीधे फेंकने से एनर्जी और स्पेस दोनों का नुकसान होता है।", stepsEn: ["Rinse and dry before storing or sorting.", "Keep caps sorted per local recycler rules."], stepsHi: ["रखने या सॉर्ट करने से पहले धोकर सुखा लें।", "लोकल कबाड़ी/रीसायकलर के नियम के हिसाब से अलग रखें।"] },
+      "plastic-broken": { tone: "c", actEn: "CLEAN & RECYCLE / SCRAP", actHi: "साफ़ करके रीसायकल / कबाड़", okEn: "Dry sorting preserves polymer value for scrap/recycling.", okHi: "सूखा रखने से रीसायकलिंग/स्क्रैप वैल्यू बनी रहती है।", errEn: "Wet mixing lowers recovery and increases landfill load.", errHi: "गीले कचरे में मिलाने से रीसायकलिंग मुश्किल होती है।", stepsEn: ["Keep dry and separate from wet waste.", "Group rigid plastics together for easy pickup."], stepsHi: ["गीले कचरे से अलग और सूखा रखें।", "मजबूत प्लास्टिक को एक साथ रखें।"] },
+      "plastic-dirty": { tone: "a", actEn: "WASH OR SEPARATE", actHi: "धोएँ या अलग रखें", okEn: "Light cleaning prevents oil/residue from contaminating clean batches.", okHi: "हल्की सफ़ाई से तेल/गंदगी बाकी साफ़ सामान को खराब नहीं करती।", errEn: "Greasy items can spoil clean recyclable loads.", errHi: "चिकनाई/तेल लगा सामान साफ़ लॉट को गंदा कर सकता है।", stepsEn: ["Wipe heavy grease first to save water.", "Rinse lightly if routing to recycling."], stepsHi: ["पानी बचाने के लिए अतिरिक्त तेल पहले पोंछ लें।", "रीसायकल करना हो तो हल्का धो लें।"] },
+      "clothes-good": { tone: "", actEn: "DONATE OR SWAP", actHi: "दान करें या शेयर करें", okEn: "High circular value—keeps wearable textiles in active use.", okHi: "बेहतर सर्कुलर असर—पहनने लायक कपड़े दूसरों के काम आते हैं।", errEn: "Discarding usable garments wastes high water/carbon footprint.", errHi: "काम के कपड़े फेंकने से पानी और कार्बन दोनों की बर्बादी होती है।", stepsEn: ["Wash, dry, and fold neatly.", "Separate wearable basics from worn items."], stepsHi: ["धोकर, सुखाकर और तय करके रखें।", "पहनने लायक और पुराने कपड़े अलग रखें।"] },
+      "clothes-broken": { tone: "c", actEn: "MAKE CLEANING RAGS", actHi: "सफ़ाई के कपड़े बनाएँ", okEn: "Converts worn fabric into reusable wiping cloths.", okHi: "पुराने कपड़े को पोंछने/सफ़ाई के काम में लाएँ।", errEn: "Throwing cotton straight away misses easy household utility.", errHi: "सूती कपड़ा सीधे फेंकने से घरेलू काम का फ़ायदा छूटता है।", stepsEn: ["Cut into handy squares for daily wiping.", "Keep soft cotton separate for spills."], stepsHi: ["पोंछने के हिसाब से छोटे टुकड़ों में काट लें।", "सूती कपड़ा अलग रखें ताकि सोखने की क्षमता बनी रहे।"] },
+      "clothes-dirty": { tone: "a", actEn: "WASH OR ISOLATE", actHi: "धोएँ या अलग रखें", okEn: "Isolating damp/stained fabric prevents odor and cross-contamination.", okHi: "गीले या दाग वाले कपड़े अलग रखने से बदबू व गंदगी नहीं फैलती।", errEn: "Sealing damp cloth in closed bags triggers odor and mold.", errHi: "गीले कपड़े बंद थैली में रखने से बदबू व फंगस बनती है।", stepsEn: ["Air out damp cloth first.", "Use heavily stained cloth only for rough utility."], stepsHi: ["नमी हो तो पहले हवा में सुखा लें।", "ज़्यादा दाग वाले कपड़े सिर्फ़ रफ़ काम में लें।"] },
+      "cardboard-good": { tone: "", actEn: "REUSE BOX OR FLATTEN", actHi: "बॉक्स रीयूज़ करें या फ़्लैट करें", okEn: "Reusing sturdy boxes or flattening saves space and packaging.", okHi: "मजबूत बॉक्स रीयूज़ करने या फ़्लैट करने से जगह व लागत बचती है।", errEn: "Bulky unflattened boxes waste storage and transport space.", errHi: "बिना दबाए बड़े बॉक्स रखने से जगह और ढुलाई दोनों बढ़ती हैं।", stepsEn: ["Remove extra tape or labels if reusing.", "Fold flat to save storage space."], stepsHi: ["दोबारा इस्तेमाल करना हो तो एक्स्ट्रा टेप हटाएँ।", "जगह बचाने के लिए मोड़कर फ़्लैट कर दें।"] },
+      "cardboard-broken": { tone: "c", actEn: "FLATTEN FOR RECYCLING", actHi: "फ़्लैट करके रीसायकल करें", okEn: "Flattening crushed boxes keeps dry fiber compact.", okHi: "दबे गत्तों को फ़्लैट करने से सूखा फ़ाइबर कम जगह लेता है।", errEn: "Leaving hollow boxes intact wastes bin capacity.", errHi: "खाली डिब्बे बिना दबाए छोड़ने से बिन जल्दी भरता है।", stepsEn: ["Flatten along natural creases.", "Use clean scraps as inner padding."], stepsHi: ["प्राकृतिक मोड़ से दबाकर सपाट करें।", "साफ़ टुकड़ों को पैकिंग में कुशन की तरह रखें।"] },
+      "cardboard-dirty": { tone: "a", actEn: "KEEP CLEAN PART ONLY", actHi: "सिर्फ़ साफ़ हिस्सा अलग करें", okEn: "Separating clean dry board protects recyclable fiber quality.", okHi: "साफ़ और सूखा हिस्सा अलग करने से रीसायकलिंग सही रहती है।", errEn: "Grease-soaked board can ruin clean paper batches.", errHi: "तेल/चिकनाई लगा गत्ता साफ़ कागज़ को खराब कर सकता है।", stepsEn: ["Tear away clean dry sections for recycling.", "Keep oily parts out of dry paper bins."], stepsHi: ["सूखा और साफ़ हिस्सा अलग फाड़ें।", "तेल वाला हिस्सा सूखे कागज़ से दूर रखें।"] },
+      "ewaste-good": { tone: "", actEn: "REUSE / SHARE GEAR", actHi: "चलता सामान रीयूज़ / शेयर करें", okEn: "Reusing working cables/gear avoids new manufacturing emissions.", okHi: "चलते केबल या डिवाइस के इस्तेमाल से नया उत्पादन कम होता है।", errEn: "Buying duplicates or discarding working parts wastes resources.", errHi: "चलता सामान फेंकने या डुप्लीकेट लेने से संसाधन बर्बाद होते हैं।", stepsEn: ["Test and label working cables.", "Wipe personal data before passing devices."], stepsHi: ["सही केबल पर लेबल लगाएँ।", "डिवाइस देने से पहले पर्सनल डेटा हटाएँ।"] },
+      "ewaste-broken": { tone: "a", actEn: "E-WASTE DROP-OFF", actHi: "ई-वेस्ट पॉइंट पर दें", okEn: "Safe e-waste routing handles hazardous/metal parts responsibly.", okHi: "ई-वेस्ट माध्यम से देने पर हानिकारक/धातु हिस्से सुरक्षित रहते हैं।", errEn: "Putting e-waste or batteries in general trash creates hazard risk.", errHi: "आम कचरे या बैटरी को यूं ही फेंकने से सुरक्षा ख़तरा होता है।", stepsEn: ["Store small e-waste safely in one box.", "Hand over at authorized e-waste collection points."], stepsHi: ["छोटा ई-वेस्ट एक सुरक्षित डिब्बे में इकट्ठा करें।", "सही ई-वेस्ट कलेक्शन पॉइंट पर दें।"] },
+      "ewaste-dirty": { tone: "a", actEn: "WIPE DRY & E-WASTE", actHi: "सूखा पोंछकर ई-वेस्ट में दें", okEn: "Dry wiping keeps e-waste safe and clean for proper handling.", okHi: "सूखे कपड़े से पोंछने पर ई-वेस्ट सुरक्षित व साफ़ रहता है।", errEn: "Using wet cloth on electrical parts is unsafe.", errHi: "इलेक्ट्रिकल हिस्से पर गीला कपड़ा लगाना ख़तरनाक हो सकता है।", stepsEn: ["Ensure cable/device is unplugged and dry.", "Keep separate from household organic waste."], stepsHi: ["सामान अनप्लग और सूखा हो तभी छुएँ।", "घरेलू गीले कचरे से अलग रखें।"] },
+      "food-good": { tone: "", actEn: "STORE & CONSUME / SHARE", actHi: "सही से रखें और इस्तेमाल करें", okEn: "Consuming or sharing safe food prevents avoidable waste.", okHi: "सुरक्षित खाने को सही से इस्तेमाल या शेयर करने से बर्बादी रुकती है।", errEn: "Letting safe food spoil wastes nutrients and resources.", errHi: "सही खाना खराब होने देने से समय और संसाधन दोनों जाते हैं।", stepsEn: ["Store in airtight containers.", "Use older safe leftovers first."], stepsHi: ["एयरटाइट कंटेनर में रखें।", "पुराना सुरक्षित बचा खाना पहले इस्तेमाल करें।"] },
+      "food-broken": { tone: "c", actEn: "COMPOST ORGANIC SCRAPS", actHi: "जैविक कचरे की खाद", okEn: "Composting organic scraps turns waste into soil value.", okHi: "जैविक छिलके/कचरे से खाद बनाने पर बेहतर उपयोग होता है।", errEn: "Mixing plastics/wrappers into organics ruins compost quality.", errHi: "जैविक कचरे में प्लास्टिक या रैपर जाने से खाद खराब होती है।", stepsEn: ["Separate pure organic peels/scraps.", "Chop larger pieces for faster breakdown."], stepsHi: ["साफ़ छिलके और जैविक हिस्सा अलग करें।", "बड़े टुकड़ों को छोटा काटें।"] },
+      "food-dirty": { tone: "a", actEn: "WET / ORGANIC BIN", actHi: "गीला / जैविक कचरा बिन", okEn: "Keeping wet waste in its own stream avoids dry-waste spoilage.", okHi: "गीले कचरे को अलग रखने से सूखा कचरा खराब नहीं होता।", errEn: "Mixing wet food with dry paper or e-waste ruins sorting.", errHi: "गीले खाने को सूखे कागज़ या ई-वेस्ट में मिलाने से छँटाई बिगड़ती है।", stepsEn: ["Drain excess liquid before disposal.", "Empty small bins regularly."], stepsHi: ["अतिरिक्त पानी निकालकर डालें।", "छोटा बिन समय-समय पर खाली करते रहें।"] }
     };
 
-    const DEMOS = [["clothes","good"],["ewaste","broken"],["plastic","dirty"],["food","broken"],["cardboard","good"]];
-    let lang = "en", selItem = "plastic", selCond = "good", demoIdx = 0, count = 0, kgSum = 0, co2Sum = 0;
+    const CASES = [["clothes","good"],["ewaste","broken"],["plastic","dirty"],["food","broken"],["cardboard","good"]];
+    let lang = "en", selItem = "plastic", selCond = "good", idx = 0, cnt = 0, kgTot = 0, co2Tot = 0;
 
-    function toggleLang() {
+    function flipLang() {
       lang = lang === "en" ? "hi" : "en";
       document.getElementById("sub").textContent = lang === "en"
-        ? "Mis-Sort & Circular Decision Simulator — compares right vs. wrong disposal paths, scores circular potential, and tracks live batch impact."
-        : "मिस-सॉर्ट व सर्कुलर डिसीज़न सिम्युलेटर — सही बनाम ग़लत रास्ते का फ़र्क, सर्कुलर स्कोर और लाइव इम्पैक्ट ट्रैकिंग।";
-      document.getElementById("l1").textContent = lang === "en" ? "Items Sorted" : "सॉर्ट किए गए";
-      document.getElementById("l2").textContent = lang === "en" ? "Waste Diverted" : "कचरा बचाया";
-      document.getElementById("l3").textContent = lang === "en" ? "CO2 Prevented" : "CO2 बचत";
-      document.getElementById("l4").textContent = lang === "en" ? "Circular Score" : "सर्कुलर स्कोर";
-      document.getElementById("h1").textContent = lang === "en" ? "1. Select Item" : "1. आइटम चुनें";
-      document.getElementById("h2").textContent = lang === "en" ? "2. Select Condition" : "2. स्थिति चुनें";
-      document.getElementById("h3").textContent = lang === "en" ? "Batch Diversion Log" : "बैच डाइवर्ज़न लॉग";
-      document.getElementById("rstBtn").textContent = lang === "en" ? "Reset" : "रीसेट";
-      document.getElementById("qInput").placeholder = lang === "en"
-        ? "Type any item or state (e.g. bottle, torn shirt, box, cable, peel)..."
-        : "आइटम या स्थिति लिखें (जैसे bottle, shirt, box, cable, peel)...";
+        ? "Futuristic Waste & Mis-Sort Decision Engine — evaluates circular score, compares right vs. wrong routes, and logs real-time impact."
+        : "फ्यूचरिस्टिक वेस्ट व मिस-सॉर्ट डिसीज़न इंजन — सर्कुलर स्कोर, सही बनाम ग़लत रास्ते और लाइव इम्पैक्ट ट्रैकिंग।";
+      document.getElementById("k1").textContent = lang === "en" ? "Sorted Units" : "सॉर्टेड आइटम";
+      document.getElementById("k2").textContent = lang === "en" ? "Waste Diverted" : "कचरा बचाया";
+      document.getElementById("k3").textContent = lang === "en" ? "CO2 Prevented" : "CO2 बचत";
+      document.getElementById("k4").textContent = lang === "en" ? "Circular Index" : "सर्कुलर इंडेक्स";
+      document.getElementById("s1").textContent = lang === "en" ? "01 // Item Stream" : "01 // आइटम चुनें";
+      document.getElementById("s2").textContent = lang === "en" ? "02 // Condition State" : "02 // स्थिति चुनें";
+      document.getElementById("s3").textContent = lang === "en" ? "03 // Execution Log" : "03 // एक्शन लॉग";
+      document.getElementById("wipeBtn").textContent = lang === "en" ? "Clear" : "रीसेट";
+      document.getElementById("qBox").placeholder = lang === "en"
+        ? "Filter by item or state (e.g. bottle, torn shirt, box, cable, peel)..."
+        : "सर्च करें (जैसे bottle, shirt, box, cable, peel)...";
       render();
     }
 
-    function togglePitch() {
-      const el = document.getElementById("pitchBox");
-      el.style.display = el.style.display === "block" ? "none" : "block";
+    function toggleBrief() {
+      const b = document.getElementById("briefBox");
+      b.style.display = b.style.display === "block" ? "none" : "block";
     }
 
-    function searchItem(val) {
+    function filterIn(val) {
       const q = val.trim().toLowerCase();
       if (!q) return;
       for (const it of ITEMS) {
@@ -285,81 +302,82 @@
       render();
     }
 
-    function nextDemo() {
-      const [it, cd] = DEMOS[demoIdx % DEMOS.length];
-      demoIdx += 1;
+    function cycleCase() {
+      const [it, cd] = CASES[idx % CASES.length];
+      idx += 1;
       selItem = it;
       selCond = cd;
       render();
     }
 
     function render() {
-      document.getElementById("itemGrid").innerHTML = ITEMS.map(i =>
-        `<button class="opt ${i.id === selItem ? "active" : ""}" onclick="selItem='${i.id}';render()">${lang === "en" ? i.en : i.hi}</button>`
+      document.getElementById("itemNodes").innerHTML = ITEMS.map(i =>
+        `<button class="node-btn ${i.id === selItem ? "active" : ""}" onclick="selItem='${i.id}';render()">${lang === "en" ? i.en : i.hi}</button>`
       ).join("");
-      document.getElementById("condGrid").innerHTML = CONDS.map(c =>
-        `<button class="opt ${c.id === selCond ? "active" : ""}" onclick="selCond='${c.id}';render()">${lang === "en" ? c.en : c.hi}</button>`
+      document.getElementById("condNodes").innerHTML = CONDS.map(c =>
+        `<button class="node-btn ${c.id === selCond ? "active" : ""}" onclick="selCond='${c.id}';render()">${lang === "en" ? c.en : c.hi}</button>`
       ).join("");
 
       const item = ITEMS.find(i => i.id === selItem);
       const cond = CONDS.find(c => c.id === selCond);
       const r = RULES[`${selItem}-${selCond}`];
-      document.getElementById("v4").textContent = `${cond.score}/100`;
+      document.getElementById("m4").textContent = `${cond.score}/100`;
+      document.getElementById("idxBar").style.width = `${cond.score}%`;
 
-      document.getElementById("simBox").innerHTML = `
-        <div class="sim-head">
-          <span class="act-badge ${r.tone}">${lang === "en" ? r.actEn : r.actHi}</span>
-          <div class="pills">
-            <span>Weight: ~${item.kg.toFixed(2)} kg</span>
-            <span>CO2 Impact: ~${item.co2.toFixed(2)} kg</span>
+      document.getElementById("outPanel").innerHTML = `
+        <div class="out-head">
+          <span class="cmd-badge ${r.tone}">${lang === "en" ? r.actEn : r.actHi}</span>
+          <div class="spec-pills">
+            <span>Mass: ~${item.kg.toFixed(2)} kg</span>
+            <span>CO2: ~${item.co2.toFixed(2)} kg</span>
           </div>
         </div>
-        <div class="compare">
-          <div class="path-good"><strong>${lang === "en" ? "Right Path:" : "सही रास्ता:"}</strong><br/>${lang === "en" ? r.rightEn : r.rightHi}</div>
-          <div class="path-bad"><strong>${lang === "en" ? "Mis-Sort Risk:" : "ग़लत सॉर्टिंग का नुकसान:"}</strong><br/>${lang === "en" ? r.wrongEn : r.wrongHi}</div>
+        <div class="dual">
+          <div class="box-ok"><strong>${lang === "en" ? "OPTIMAL ROUTE:" : "सही कदम:"}</strong><br/>${lang === "en" ? r.okEn : r.okHi}</div>
+          <div class="box-err"><strong>${lang === "en" ? "MIS-SORT RISK:" : "ग़लत सॉर्टिंग जोखिम:"}</strong><br/>${lang === "en" ? r.errEn : r.errHi}</div>
         </div>
         <ul class="steps">${(lang === "en" ? r.stepsEn : r.stepsHi).map(s => `<li>${s}</li>`).join("")}</ul>
-        <div class="cta">
-          <button class="go" onclick="markSorted()">+ ${lang === "en" ? "Mark Sorted" : "सॉर्टेड मार्क करें"}</button>
-          <button class="ghost" onclick="copyAction()">${lang === "en" ? "Copy Action" : "एक्शन कॉपी करें"}</button>
-          <span class="status" id="stMsg"></span>
+        <div class="bar-act">
+          <button class="btn-exec" onclick="execSort()">+ ${lang === "en" ? "Mark Sorted" : "सॉर्टेड मार्क करें"}</button>
+          <button class="btn-alt" onclick="copyCmd()">${lang === "en" ? "Copy Output" : "आउटपुट कॉपी करें"}</button>
+          <span class="ack" id="ackMsg"></span>
         </div>
       `;
     }
 
-    function markSorted() {
+    function execSort() {
       const item = ITEMS.find(i => i.id === selItem);
       const r = RULES[`${selItem}-${selCond}`];
-      count += 1;
-      kgSum = +(kgSum + item.kg).toFixed(2);
-      co2Sum = +(co2Sum + item.co2).toFixed(2);
-      document.getElementById("v1").textContent = count;
-      document.getElementById("v2").textContent = `${kgSum.toFixed(2)} kg`;
-      document.getElementById("v3").textContent = `${co2Sum.toFixed(2)} kg`;
+      cnt += 1;
+      kgTot = +(kgTot + item.kg).toFixed(2);
+      co2Tot = +(co2Tot + item.co2).toFixed(2);
+      document.getElementById("m1").textContent = cnt;
+      document.getElementById("m2").textContent = `${kgTot.toFixed(2)} kg`;
+      document.getElementById("m3").textContent = `${co2Tot.toFixed(2)} kg`;
 
-      const box = document.getElementById("logBox");
-      if (count === 1) box.innerHTML = "";
+      const feed = document.getElementById("logFeed");
+      if (cnt === 1) feed.innerHTML = "";
       const row = document.createElement("div");
-      row.className = "log-row";
-      row.innerHTML = `<span>${lang === "en" ? item.en : item.hi} -> <strong>${lang === "en" ? r.actEn : r.actHi}</strong></span><span class="muted">+${item.kg.toFixed(2)} kg | +${item.co2.toFixed(2)} kg CO2</span>`;
-      box.prepend(row);
-      document.getElementById("stMsg").textContent = lang === "en" ? "Added to batch!" : "बैच में जुड़ गया!";
+      row.className = "log-line";
+      row.innerHTML = `<span>${lang === "en" ? item.en : item.hi} -> <strong>${lang === "en" ? r.actEn : r.actHi}</strong></span><span class="mut">+${item.kg.toFixed(2)} kg | +${item.co2.toFixed(2)} kg CO2</span>`;
+      feed.prepend(row);
+      document.getElementById("ackMsg").textContent = lang === "en" ? "Recorded!" : "रिकॉर्ड हो गया!";
     }
 
-    function copyAction() {
+    function copyCmd() {
       const item = ITEMS.find(i => i.id === selItem);
       const cond = CONDS.find(c => c.id === selCond);
       const r = RULES[`${selItem}-${selCond}`];
-      navigator.clipboard?.writeText(`ShortSnap: ${item.en} (${cond.en}) -> ${r.actEn} | Right: ${r.rightEn}`);
-      document.getElementById("stMsg").textContent = lang === "en" ? "Copied!" : "कॉपी हो गया!";
+      navigator.clipboard?.writeText(`ShortSnap // ${item.en} (${cond.en}) -> ${r.actEn} | Optimal: ${r.okEn}`);
+      document.getElementById("ackMsg").textContent = lang === "en" ? "Copied!" : "कॉपी हो गया!";
     }
 
-    function resetLog() {
-      count = 0; kgSum = 0; co2Sum = 0;
-      document.getElementById("v1").textContent = "0";
-      document.getElementById("v2").textContent = "0.00 kg";
-      document.getElementById("v3").textContent = "0.00 kg";
-      document.getElementById("logBox").innerHTML = `<div class="log-row"><span class="muted">${lang === "en" ? 'No items logged yet. Click "Mark Sorted" to simulate batch impact.' : 'अभी कोई आइटम लॉग नहीं हुआ है।'}</span></div>`;
+    function wipeLog() {
+      cnt = 0; kgTot = 0; co2Tot = 0;
+      document.getElementById("m1").textContent = "0";
+      document.getElementById("m2").textContent = "0.00 kg";
+      document.getElementById("m3").textContent = "0.00 kg";
+      document.getElementById("logFeed").innerHTML = `<div class="log-line"><span class="mut">${lang === "en" ? 'Standby: click "Mark Sorted" to record diversion telemetry.' : 'तैयार: इम्पैक्ट देखने के लिए "सॉर्टेड मार्क करें" दबाएँ।'}</span></div>`;
     }
 
     render();
