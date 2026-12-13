@@ -1,4 +1,8 @@
-﻿# ShortSnap
+﻿## Why Judges Should Care (30s)
+- **Pre-Bin Decisions:** Evaluates items *before* they reach a bin by ranking **Reuse > Donate > Compost/Recycle** and scoring item conditions (**Clean**, **Worn**, **Mixed**).
+- **Risk Contrast:** Highlights **Optimal Route** vs. **Mis-Sort Risk** so users see what goes wrong before contamination happens.
+- **Instant & Bilingual:** Runs as a zero-dependency single-file web app (index.html) with **Sample Batch**, **Run Demo**, **Judge Brief**, and **EN / HI** toggle.
+# ShortSnap
 
 **Stop contamination before the bin** — a zero-dependency circular decision and mis-sort telemetry engine built for **Arbiter Hacks V1**.
 
@@ -13,3 +17,4 @@
 
 ## Quick Run
 Open `index.html` directly in any modern browser or visit the live GitHub Pages deployment at `https://prashantdev13.github.io/short-snap/`.
+
