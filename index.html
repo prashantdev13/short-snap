@@ -3,120 +3,149 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SortSnap — Smart Waste & Reuse Decision Engine</title>
+  <title>SortSnap Pro — Smart Waste & Circular Decision Engine</title>
   <style>
     :root {
-      --bg: #070d19;
-      --surface: #0f172a;
-      --card: #131f35;
-      --card-hover: #192946;
+      --bg: #060b16;
+      --surface: #0d1526;
+      --card: #121e36;
+      --card-2: #172746;
       --text: #f8fafc;
       --muted: #94a3b8;
       --green: #22c55e;
       --green-soft: rgba(34, 197, 94, 0.14);
-      --blue: #38bdf8;
-      --blue-soft: rgba(56, 189, 248, 0.14);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.15);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
       --border: rgba(148, 163, 184, 0.16);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
     body {
-      background: radial-gradient(circle at top right, rgba(34, 197, 94, 0.12), transparent 38%),
-                  radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 40%),
+      background: radial-gradient(circle at 85% 5%, rgba(34, 197, 94, 0.14), transparent 36%),
+                  radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 38%),
                   var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 28px 16px 56px;
+      padding: 24px 14px 60px;
     }
-    .app { max-width: 880px; margin: 0 auto; }
-    .hero {
-      background: linear-gradient(135deg, rgba(19, 31, 53, 0.95), rgba(15, 23, 42, 0.95));
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      background: linear-gradient(135deg, rgba(18, 30, 54, 0.96), rgba(13, 21, 38, 0.96));
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 18px;
+      padding: 22px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
+      margin-bottom: 16px;
     }
-    .hero h1 { font-size: 1.85rem; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
-    .pill {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 5px 11px;
+    .brand h1 { font-size: 1.75rem; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--green-soft);
       color: #86efac;
       border: 1px solid rgba(34, 197, 94, 0.35);
     }
-    .hero p { color: var(--muted); font-size: 0.94rem; margin-top: 6px; max-width: 580px; line-height: 1.45; }
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+    .brand p { color: var(--muted); font-size: 0.92rem; margin-top: 6px; max-width: 620px; line-height: 1.45; }
+    .lang-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
-    .metric-box {
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px 18px;
+      padding: 15px 16px;
     }
-    .metric-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .metric-val { font-size: 1.5rem; font-weight: 800; margin-top: 6px; color: var(--blue); }
-    .metric-val.green { color: #4ade80; }
-    .panel {
+    .stat-k { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+    .stat-v { font-size: 1.45rem; font-weight: 800; margin-top: 6px; color: var(--cyan); }
+    .stat-v.g { color: #4ade80; }
+    .stat-v.a { color: #fbbf24; }
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 18px;
     }
-    .section-label {
-      font-size: 0.85rem;
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--cyan); }
+    .lbl {
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: #cbd5e1;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .grid-btns {
+    .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
     }
-    .choice-btn {
+    .opt {
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      font-size: 0.92rem;
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 0.9rem;
       font-weight: 600;
-      cursor: pointer;
       text-align: left;
-      transition: all 0.15s ease;
+      cursor: pointer;
+      transition: 0.15s ease;
     }
-    .choice-btn:hover { background: var(--card-hover); border-color: rgba(56, 189, 248, 0.45); transform: translateY(-1px); }
-    .choice-btn.active {
+    .opt:hover { background: var(--card-2); border-color: rgba(56, 189, 248, 0.45); }
+    .opt.active {
       background: var(--green-soft);
       border-color: var(--green);
       color: #dcfce7;
-      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.3);
     }
-    .decision-box {
-      margin-top: 20px;
+    .result {
+      margin-top: 18px;
       background: var(--surface);
-      border: 1px solid rgba(34, 197, 94, 0.3);
+      border: 1px solid rgba(34, 197, 94, 0.28);
       border-radius: 16px;
-      padding: 20px;
+      padding: 18px;
     }
-    .decision-top {
+    .res-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -124,205 +153,259 @@
       gap: 10px;
       margin-bottom: 12px;
     }
-    .badge-action {
-      font-size: 1rem;
-      font-weight: 800;
-      padding: 7px 14px;
+    .badge {
+      padding: 7px 13px;
       border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
       background: var(--green-soft);
       color: #86efac;
       border: 1px solid rgba(34, 197, 94, 0.35);
     }
-    .badge-action.info { background: var(--blue-soft); color: #bae6fd; border-color: rgba(56, 189, 248, 0.35); }
-    .badge-action.warn { background: var(--amber-soft); color: #fde68a; border-color: rgba(245, 158, 11, 0.35); }
-    .weight-tag { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
-    .summary-text { color: #e2e8f0; font-size: 0.96rem; line-height: 1.55; margin-bottom: 14px; }
-    .tips { list-style: none; display: grid; gap: 7px; margin-bottom: 18px; }
-    .tips li { font-size: 0.88rem; color: #cbd5e1; padding-left: 18px; position: relative; }
-    .tips li::before { content: "→"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn-primary {
+    .badge.cyan { background: var(--cyan-soft); color: #bae6fd; border-color: rgba(56, 189, 248, 0.35); }
+    .badge.amber { background: var(--amber-soft); color: #fde68a; border-color: rgba(245, 158, 11, 0.35); }
+    .impact-pills { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; color: #cbd5e1; }
+    .impact-pills span { background: var(--card); border: 1px solid var(--border); padding: 5px 10px; border-radius: 999px; }
+    .desc { font-size: 0.95rem; line-height: 1.55; color: #e2e8f0; margin-bottom: 12px; }
+    .warn-box {
+      background: var(--rose-soft);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fecdd3;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 0.87rem;
+      margin-bottom: 14px;
+    }
+    .steps { list-style: none; display: grid; gap: 6px; margin-bottom: 16px; }
+    .steps li { font-size: 0.88rem; color: #cbd5e1; padding-left: 18px; position: relative; }
+    .steps li::before { content: "▸"; position: absolute; left: 0; color: var(--cyan); font-weight: 800; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .primary {
       background: var(--green);
       color: #052e16;
       border: none;
-      border-radius: 11px;
       padding: 10px 16px;
+      border-radius: 11px;
       font-weight: 800;
-      font-size: 0.9rem;
       cursor: pointer;
     }
-    .btn-primary:hover { filter: brightness(1.06); }
-    .btn-ghost {
+    .sec {
       background: transparent;
-      color: #e2e8f0;
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 11px;
       padding: 10px 14px;
+      border-radius: 11px;
       font-weight: 600;
       font-size: 0.88rem;
       cursor: pointer;
     }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.04); }
-    .log-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .log-list { display: grid; gap: 8px; }
-    .log-item {
+    .sec:hover { background: rgba(255,255,255,0.04); }
+    .log-row {
       background: var(--surface);
       border: 1px solid var(--border);
+      padding: 10px 14px;
       border-radius: 12px;
-      padding: 11px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-size: 0.88rem;
-      color: #cbd5e1;
+      margin-top: 8px;
+      font-size: 0.87rem;
     }
-    .log-item span.muted { color: var(--muted); font-size: 0.82rem; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="hero">
-      <div>
-        <h1>♻️ SortSnap <span class="pill">Arbiter Hacks V1</span></h1>
-        <p>Smart Waste & Reuse Decision Engine — pick an item and its current condition for an instant Reuse, Donate, Recycle, or Compost action.</p>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <h1>♻️ SortSnap Pro <span class="tag">Arbiter Hacks V1</span></h1>
+        <p id="subTxt">Smart Waste & Circular Decision Engine — instant action, contamination alert, and impact tracking.</p>
+      </div>
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">हिंदी / EN</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-k" id="kSorted">Sorted Items</div>
+        <div class="stat-v g" id="vCount">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k" id="kWaste">Waste Diverted</div>
+        <div class="stat-v" id="vKg">0.00 kg</div>
+      </div>
+      <div class="stat">
+        <div class="stat-k" id="kCo2">Est. CO2 Avoided</div>
+        <div class="stat-v a" id="vCo2">0.00 kg</div>
       </div>
     </div>
 
-    <div class="metrics">
-      <div class="metric-box">
-        <div class="metric-label">Items Sorted</div>
-        <div class="metric-val green" id="countVal">0</div>
+    <div class="card">
+      <div class="search-row">
+        <input id="customInput" class="search-input" type="text" placeholder="Type any item (e.g., glass jar, charger, box, peel, shirt)..." oninput="smartMatch(this.value)" />
+        <button class="sec" onclick="pickSample('ewaste','broken')">⚡ Demo: Broken Cable</button>
+        <button class="sec" onclick="pickSample('clothes','good')">👕 Demo: Good Shirt</button>
       </div>
-      <div class="metric-box">
-        <div class="metric-label">Est. Waste Diverted</div>
-        <div class="metric-val" id="kgVal">0.0 kg</div>
-      </div>
-      <div class="metric-box">
-        <div class="metric-label">Quick Demo Preset</div>
-        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;">
-          <button class="btn-ghost" style="padding: 5px 10px; font-size: 0.78rem;" onclick="setPreset('clothes','good')">👕 Clothes</button>
-          <button class="btn-ghost" style="padding: 5px 10px; font-size: 0.78rem;" onclick="setPreset('ewaste','broken')">🔌 Cable</button>
-          <button class="btn-ghost" style="padding: 5px 10px; font-size: 0.78rem;" onclick="setPreset('food','broken')">🥗 Scraps</button>
-        </div>
-      </div>
+
+      <div class="lbl" id="lItem">1. Item Category</div>
+      <div class="grid" id="itemGrid"></div>
+
+      <div class="lbl" style="margin-top:18px;" id="lCond">2. Condition</div>
+      <div class="grid" id="condGrid"></div>
+
+      <div class="result" id="resultBox"></div>
     </div>
 
-    <div class="panel">
-      <div class="section-label">1. Select Item Category</div>
-      <div class="grid-btns" id="itemGrid"></div>
-
-      <div class="section-label" style="margin-top: 20px;">2. Select Current Condition</div>
-      <div class="grid-btns" id="condGrid"></div>
-
-      <div class="decision-box" id="decisionBox"></div>
-    </div>
-
-    <div class="panel">
-      <div class="log-head">
-        <div class="section-label" style="margin-bottom: 0;">Recent Sort Activity</div>
-        <button class="btn-ghost" style="padding: 6px 12px; font-size: 0.8rem;" onclick="resetLog()">Clear Log</button>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="lbl" style="margin-bottom:0;" id="lLog">Action Log</div>
+        <button class="sec" style="padding:6px 12px; font-size:0.8rem;" onclick="clearLog()" id="btnClear">Reset</button>
       </div>
-      <div class="log-list" id="logList">
-        <div class="log-item"><span>No items logged yet. Click <strong>Mark Sorted</strong> to test live tracking.</span></div>
+      <div id="logBox">
+        <div class="log-row"><span class="muted" id="emptyLog">No items logged yet. Click "Mark Sorted" to track impact.</span></div>
       </div>
     </div>
   </div>
 
   <script>
     const ITEMS = [
-      { id: "plastic", label: "🥤 Plastic / Bottles", kg: 0.25 },
-      { id: "clothes", label: "👕 Clothes / Fabric", kg: 0.60 },
-      { id: "cardboard", label: "📦 Paper / Cardboard", kg: 0.40 },
-      { id: "ewaste", label: "🔌 E-Waste / Cables", kg: 0.35 },
-      { id: "food", label: "🥗 Kitchen / Food", kg: 0.50 }
+      { id: "plastic", en: "🥤 Plastic / Bottles", hi: "🥤 प्लास्टिक / बोतल", kg: 0.25, co2: 0.45, keys: ["plastic","bottle","container","jar","wrapper","bag","pet"] },
+      { id: "clothes", en: "👕 Clothes / Fabric", hi: "👕 कपड़े / फ़ैब्रिक", kg: 0.60, co2: 2.10, keys: ["cloth","clothes","shirt","jeans","fabric","rag","towel","kurti"] },
+      { id: "cardboard", en: "📦 Paper / Cardboard", hi: "📦 गत्ता / कागज़", kg: 0.40, co2: 0.55, keys: ["box","cardboard","paper","carton","book","newspaper","parcel"] },
+      { id: "ewaste", en: "🔌 E-Waste / Cables", hi: "🔌 ई-वेस्ट / केबल", kg: 0.35, co2: 1.40, keys: ["wire","cable","charger","phone","battery","electronic","e-waste","bulb"] },
+      { id: "food", en: "🥗 Kitchen / Organic", hi: "🥗 रसोई / जैविक कचरा", kg: 0.50, co2: 0.65, keys: ["food","peel","fruit","vegetable","leftover","tea","compost","organic"] }
     ];
     const CONDS = [
-      { id: "good", label: "✨ Clean / Usable" },
-      { id: "broken", label: "🛠️ Damaged / Worn" },
-      { id: "dirty", label: "⚠️ Dirty / Mixed" }
+      { id: "good", en: "✨ Clean / Usable", hi: "✨ साफ़ / काम का" },
+      { id: "broken", en: "🛠️ Damaged / Worn", hi: "🛠️ टूटा / पुराना" },
+      { id: "dirty", en: "⚠️ Dirty / Mixed", hi: "⚠️ गंदा / मिला हुआ" }
     ];
     const RULES = {
-      "plastic-good": { action: "REUSE FIRST", tone: "", summary: "Clean bottles and rigid containers work great for storage, organizers, or planters before recycling.", tips: ["Rinse and air-dry before storing items or sending for recycling.", "Avoid reusing thin single-use plastics for hot liquids."] },
-      "plastic-broken": { action: "CLEAN & RECYCLE / SCRAP", tone: "info", summary: "Cracked or worn plastics should go to recycling or scrap rather than mixed household trash.", tips: ["Keep dry and separate from wet kitchen waste.", "Check local scrap/recycler rules for caps and labels."] },
-      "plastic-dirty": { action: "WASH BEFORE SORTING", tone: "warn", summary: "Food residue or grease can contaminate recyclable batches—clean lightly or handle carefully.", tips: ["Wipe excess oil with a used tissue first to save water.", "Never toss greasy wrappers into clean paper bins."] },
-      "clothes-good": { action: "DONATE OR SWAP", tone: "", summary: "Clean, wearable garments have strong reuse value for local drives, shelters, or swaps.", tips: ["Wash and fold neatly before passing along.", "Keep wearable basics separate from torn cloth."] },
-      "clothes-broken": { action: "MAKE CLEANING RAGS", tone: "info", summary: "Torn cotton or soft fabric makes practical reusable dusting and wiping cloths.", tips: ["Cut into handy squares for desks, mirrors, or bikes.", "Cotton absorbs spills better than synthetic blends."] },
-      "clothes-dirty": { action: "WASH OR ISOLATE", tone: "warn", summary: "Stained or damp fabric should be washed if reusable, or kept separate from dry recyclables.", tips: ["Don't seal damp fabric in a closed bag to prevent odor.", "Use heavily stained cloth only for rough utility wiping."] },
-      "cardboard-good": { action: "REUSE BOX OR FLATTEN", tone: "", summary: "Sturdy boxes can be reused for storage or shipping; flatten extras to save space.", tips: ["Remove tape and shipping labels where easy.", "Keep dry—moisture weakens cardboard fibers."] },
-      "cardboard-broken": { action: "FLATTEN FOR RECYCLING", tone: "info", summary: "Flattening crushed boxes reduces bin volume and speeds up sorting.", tips: ["Fold along creases so pieces stack flat.", "Reuse small pieces as protective filler."] },
-      "cardboard-dirty": { action: "TEAR OUT CLEAN PART", tone: "warn", summary: "Grease-soaked cardboard shouldn't spoil clean paper recycling.", tips: ["Separate clean dry flaps for recycling from oily sections.", "Line food containers next time to keep boxes clean."] },
-      "ewaste-good": { action: "REUSE / PASS ALONG", tone: "", summary: "Working cables, chargers, or accessories can be reused or passed to someone who needs them.", tips: ["Label working cables so you don't buy duplicates.", "Clear personal data before passing on any device."] },
-      "ewaste-broken": { action: "E-WASTE DROP-OFF", tone: "warn", summary: "Route broken electronics, cables, and batteries to authorized e-waste collection—not regular trash.", tips: ["Collect small e-waste in one box for periodic drop-off.", "Never burn or puncture old batteries."] },
-      "ewaste-dirty": { action: "WIPE DRY & E-WASTE", tone: "warn", summary: "Wipe dust or light grime with a dry cloth and route to proper e-waste disposal.", tips: ["Ensure items are unplugged and dry.", "Tape exposed battery terminals if storing temporarily."] },
-      "food-good": { action: "STORE & EAT / SHARE", tone: "", summary: "Safe edible food should be stored properly or shared promptly to cut food waste.", tips: ["Use airtight containers and plan smaller portions.", "Check leftovers first before cooking new meals."] },
-      "food-broken": { action: "COMPOST IF ORGANIC", tone: "info", summary: "Spoiled or inedible plant/kitchen scraps are suited for composting rather than landfill waste.", tips: ["Keep organic scraps free of plastic and foil.", "Chop larger scraps so they break down faster."] },
-      "food-dirty": { action: "WET / ORGANIC BIN", tone: "warn", summary: "Mixed food waste should go to wet/organic collection—separate from dry paper and plastic.", tips: ["Drain excess liquid before bagging wet waste.", "Empty small bins regularly to avoid smells."] }
+      "plastic-good": { tone: "", actEn: "REUSE FIRST", actHi: "पहले रीयूज़ करें", descEn: "Clean bottles and containers can be reused for storage, organizers, or planters before recycling.", descHi: "साफ़ बोतल और कंटेनर को रीसायकल करने से पहले स्टोरेज या पौधों के लिए दोबारा इस्तेमाल करें।", warnEn: "Avoid reusing thin single-use plastics for hot liquids.", warnHi: "पतले सिंगल-यूज़ प्लास्टिक में गरम चीज़ें न रखें।", stepsEn: ["Rinse and dry thoroughly before storing or sorting.", "Keep caps attached or sorted per local recycler guidance."], stepsHi: ["रखने या सॉर्ट करने से पहले धोकर सुखा लें।", "लोकल कबाड़ी/रीसायकलर के नियम के हिसाब से अलग रखें।"] },
+      "plastic-broken": { tone: "cyan", actEn: "CLEAN & RECYCLE / SCRAP", actHi: "साफ़ करके रीसायकल / कबाड़", descEn: "Cracked or worn plastics should go to recycling or scrap rather than mixed household waste.", descHi: "टूटे या पुराने प्लास्टिक को सामान्य कचरे के बजाय रीसायकल या स्क्रैप में दें।", warnEn: "Do not mix wet food waste into dry plastic recyclables.", warnHi: "सूखे प्लास्टिक में गीला खाना या कचरा न मिलाएँ।", stepsEn: ["Keep dry and separate from wet waste.", "Group rigid plastics together for easier pickup."], stepsHi: ["गीले कचरे से अलग और सूखा रखें।", "मजबूत प्लास्टिक को एक साथ रखें।"] },
+      "plastic-dirty": { tone: "amber", actEn: "WASH OR SEPARATE", actHi: "धोएँ या अलग रखें", descEn: "Food residue or oil can contaminate recyclable batches—clean lightly first.", descHi: "तेल या खाने की गंदगी पूरे बैच को खराब कर सकती है—हल्का साफ़ करें।", warnEn: "Greasy containers can ruin clean paper/plastic lots.", warnHi: "चिकनाई/तेल लगा सामान बाकी साफ़ सामान को गंदा कर सकता है।", stepsEn: ["Wipe heavy grease first to save water.", "Rinse lightly if planning to recycle."], stepsHi: ["पानी बचाने के लिए पहले अतिरिक्त तेल पोंछ लें।", "रीसायकल करना हो तो हल्का धो लें।"] },
+      "clothes-good": { tone: "", actEn: "DONATE OR SWAP", actHi: "दान करें या शेयर करें", descEn: "Clean, wearable garments are ideal for local donation drives, community swaps, or reuse.", descHi: "साफ़ और पहनने लायक कपड़े ज़रूरतमंदों या लोकल ड्राइव में दिए जा सकते हैं।", warnEn: "Never donate unwashed or torn items without labeling.", warnHi: "बिना धुले या फटे कपड़े सीधे दान में न दें।", stepsEn: ["Wash, dry, and fold neatly.", "Separate everyday wear from seasonal items."], stepsHi: ["धोकर, सुखाकर और तय करके रखें।", "रोज़मर्रा और मौसमी कपड़े अलग रखें।"] },
+      "clothes-broken": { tone: "cyan", actEn: "CUT INTO CLEANING RAGS", actHi: "सफाई के कपड़े (Rags) बनाएँ", descEn: "Torn or worn fabric makes practical reusable cloths for wiping and dusting.", descHi: "फटे या पुराने कपड़े घर, टेबल या गाड़ी पोंछने के काम आ सकते हैं।", warnEn: "Don't toss reusable cotton cloth straight into trash.", warnHi: "काम आने वाला सूती कपड़ा सीधे कचरे में न फेंकें।", stepsEn: ["Cut into convenient squares for daily wiping.", "Keep cotton separate for better absorption."], stepsHi: ["पोंछने के हिसाब से छोटे टुकड़ों में काट लें।", "सूती कपड़ा अलग रखें ताकि सोखने की क्षमता बनी रहे।"] },
+      "clothes-dirty": { tone: "amber", actEn: "WASH OR ISOLATE", actHi: "धोएँ या अलग रखें", descEn: "Stained or damp cloth should be washed if reusable, or kept apart from dry items.", descHi: "दाग या नमी वाले कपड़े को इस्तेमाल से पहले धोएँ या सूखे सामान से अलग रखें।", warnEn: "Sealing damp clothes in plastic causes odor and mold.", warnHi: "गीले या नम कपड़ों को बंद थैली में न रखें।", stepsEn: ["Air out damp cloth before storing.", "Use heavily stained pieces only for rough utility."], stepsHi: ["नमी हो तो पहले हवा में सुखा लें।", "ज़्यादा दाग वाले कपड़े सिर्फ़ रफ़ काम में लें।"] },
+      "cardboard-good": { tone: "", actEn: "REUSE BOX OR FLATTEN", actHi: "बॉक्स रीयूज़ करें या फ़्लैट करें", descEn: "Sturdy boxes are great for storage or shipping; flatten extras to save space.", descHi: "मजबूत बॉक्स सामान रखने या भेजने में काम आते हैं; बाकी को फ़्लैट कर दें।", warnEn: "Keep cardboard dry so fiber strength stays intact.", warnHi: "गत्ते को सूखा रखें ताकि वह गले नहीं।", stepsEn: ["Remove extra tape or labels if reusing.", "Fold flat to save storage space."], stepsHi: ["दोबारा इस्तेमाल करना हो तो एक्स्ट्रा टेप हटाएँ।", "जगह बचाने के लिए मोड़कर फ़्लैट कर दें।"] },
+      "cardboard-broken": { tone: "cyan", actEn: "FLATTEN FOR RECYCLING", actHi: "फ़्लैट करके रीसायकल करें", descEn: "Flattening crushed boxes cuts volume and makes sorting faster.", descHi: "दबे हुए गत्तों को फ़्लैट करने से कम जगह लगती है और छँटाई आसान होती है।", warnEn: "Don't leave bulky hollow boxes unflattened.", warnHi: "खाली बड़े डिब्बे बिना दबाए न रखें।", stepsEn: ["Flatten along natural folds.", "Use clean scraps as inner cushioning."], stepsHi: ["प्राकृतिक मोड़ से दबाकर सपाट करें।", "साफ़ टुकड़ों को पैकिंग में कुशन की तरह रखें।"] },
+      "cardboard-dirty": { tone: "amber", actEn: "KEEP CLEAN PART ONLY", actHi: "सिर्फ़ साफ़ हिस्सा अलग करें", descEn: "Oil-soaked cardboard shouldn't mix with clean paper recycling.", descHi: "तेल या खाने से सना गत्ता साफ़ कागज़ के साथ न मिलाएँ।", warnEn: "Heavy grease lowers paper recycling value.", warnHi: "ज़्यादा तेल/चिकनाई रीसायकलिंग को प्रभावित करती है।", stepsEn: ["Tear away clean dry sections for recycling.", "Keep oily portions out of dry paper bins."], stepsHi: ["सूखा और साफ़ हिस्सा अलग फाड़ें।", "तेल वाला हिस्सा सूखे कागज़ से दूर रखें।"] },
+      "ewaste-good": { tone: "", actEn: "REUSE / SHARE WORKING GEAR", actHi: "चलता सामान रीयूज़ / शेयर करें", descEn: "Working cables, chargers, and accessories can be reused or shared.", descHi: "जो केबल, चार्जर या एक्सेसरी ठीक हैं, उन्हें दोबारा इस्तेमाल या शेयर करें।", warnEn: "Don't buy duplicate cables before checking existing ones.", warnHi: "नया सामान लेने से पहले मौजूद केबल चेक कर लें।", stepsEn: ["Test and label working cords.", "Wipe personal data before passing devices."], stepsHi: ["सही केबल पर लेबल लगाएँ।", "डिवाइस देने से पहले पर्सनल डेटा हटाएँ।"] },
+      "ewaste-broken": { tone: "amber", actEn: "E-WASTE DROP-OFF", actHi: "ई-वेस्ट पॉइंट पर दें", descEn: "Route broken electronics, cables, and batteries to e-waste collection—never regular trash.", descHi: "खराब इलेक्ट्रॉनिक्स, तार और बैटरी को ई-वेस्ट में दें, आम कचरे में नहीं।", warnEn: "Never burn, crush, or throw batteries in normal bins.", warnHi: "बैटरी या ई-वेस्ट को जलाएँ या तोड़ें नहीं।", stepsEn: ["Store small e-waste safely in one box.", "Hand over at authorized e-waste / collection points."], stepsHi: ["छोटा ई-वेस्ट एक सुरक्षित डिब्बे में इकट्ठा करें।", "सही ई-वेस्ट कलेक्शन पॉइंट पर दें।"] },
+      "ewaste-dirty": { tone: "amber", actEn: "WIPE DRY & E-WASTE", actHi: "सूखा पोंछकर ई-वेस्ट में दें", descEn: "Wipe dust with a dry cloth and route to safe e-waste disposal.", descHi: "सूखे कपड़े से धूल पोंछें और सुरक्षित ई-वेस्ट माध्यम से निपटाएँ।", warnEn: "Never use wet cloth on plugged-in or battery parts.", warnHi: "बिजली या बैटरी वाले हिस्से पर गीला कपड़ा न लगाएँ।", stepsEn: ["Ensure device/cable is unplugged and dry.", "Keep separate from household organic waste."], stepsHi: ["सामान अनप्लग और सूखा हो तभी छुएँ।", "घरेलू गीले कचरे से अलग रखें।"] },
+      "food-good": { tone: "", actEn: "STORE & CONSUME / SHARE", actHi: "सही से रखें और इस्तेमाल करें", descEn: "Safe food should be stored properly or shared promptly to prevent spoilage.", descHi: "सुरक्षित खाने को सही से रखें या समय रहते इस्तेमाल/शेयर करें ताकि खराब न हो।", warnEn: "Avoid cooking excess portions that go uneaten.", warnHi: "ज़रूरत से ज़्यादा खाना बनाने से बचें।", stepsEn: ["Store in airtight containers.", "Use older safe leftovers first."], stepsHi: ["एयरटाइट कंटेनर में रखें।", "पुराना सुरक्षित बचा खाना पहले इस्तेमाल करें।"] },
+      "food-broken": { tone: "cyan", actEn: "COMPOST ORGANIC SCRAPS", actHi: "जैविक कचरे की खाद (Compost)", descEn: "Spoiled or inedible kitchen/plant scraps fit composting better than landfill.", descHi: "सब्ज़ी-फल के छिलके और जैविक कचरा लैंडफिल के बजाय खाद बनाने में मदद कर सकते हैं।", warnEn: "Keep plastics and wrappers out of organic scraps.", warnHi: "जैविक कचरे में प्लास्टिक या रैपर न जाने दें।", stepsEn: ["Separate pure organic peels/scraps.", "Chop larger pieces for faster breakdown."], stepsHi: ["साफ़ छिलके और जैविक हिस्सा अलग करें।", "बड़े टुकड़ों को छोटा काटें।"] },
+      "food-dirty": { tone: "amber", actEn: "WET / ORGANIC BIN", actHi: "गीला / जैविक कचरा बिन", descEn: "Mixed or wet kitchen waste belongs in wet/organic collection, separate from dry items.", descHi: "मिला हुआ या गीला रसोई कचरा सूखे सामान से अलग गीले बिन में डालें।", warnEn: "Don't mix wet food with dry paper or e-waste.", warnHi: "गीले खाने को सूखे कागज़ या ई-वेस्ट में न मिलाएँ।", stepsEn: ["Drain excess liquid before disposal.", "Empty small bins regularly."], stepsHi: ["अतिरिक्त पानी निकालकर डालें।", "छोटा बिन समय-समय पर खाली करते रहें।"] }
     };
 
-    let selItem = "plastic", selCond = "good", count = 0, totalKg = 0;
+    let lang = "en", selItem = "plastic", selCond = "good", count = 0, totalKg = 0, totalCo2 = 0;
 
-    function render() {
-      document.getElementById("itemGrid").innerHTML = ITEMS.map(i =>
-        `<button class="choice-btn ${i.id === selItem ? "active" : ""}" onclick="selItem='${i.id}';render()">${i.label}</button>`
-      ).join("");
-      document.getElementById("condGrid").innerHTML = CONDS.map(c =>
-        `<button class="choice-btn ${c.id === selCond ? "active" : ""}" onclick="selCond='${c.id}';render()">${c.label}</button>`
-      ).join("");
-
-      const itemObj = ITEMS.find(i => i.id === selItem);
-      const condObj = CONDS.find(c => c.id === selCond);
-      const rule = RULES[`${selItem}-${selCond}`];
-
-      document.getElementById("decisionBox").innerHTML = `
-        <div class="decision-top">
-          <span class="badge-action ${rule.tone}">${rule.action}</span>
-          <span class="weight-tag">Est. diversion: ~${itemObj.kg.toFixed(2)} kg</span>
-        </div>
-        <p class="summary-text"><strong>${itemObj.label}</strong> (${condObj.label}) — ${rule.summary}</p>
-        <ul class="tips">${rule.tips.map(t => `<li>${t}</li>`).join("")}</ul>
-        <div class="actions">
-          <button class="btn-primary" onclick="logItem()">✓ Mark Sorted</button>
-          <button class="btn-ghost" onclick="copyText()">Copy Recommendation</button>
-        </div>
-      `;
+    function toggleLang() {
+      lang = lang === "en" ? "hi" : "en";
+      document.getElementById("subTxt").textContent = lang === "en"
+        ? "Smart Waste & Circular Decision Engine — instant action, contamination alert, and impact tracking."
+        : "स्मार्ट वेस्ट व रीयूज़ डिसीज़न इंजन — तुरंत सही एक्शन, गंदगी/मिलावट अलर्ट और इम्पैक्ट ट्रैकिंग।";
+      document.getElementById("kSorted").textContent = lang === "en" ? "Sorted Items" : "सॉर्ट किए गए आइटम";
+      document.getElementById("kWaste").textContent = lang === "en" ? "Waste Diverted" : "कचरा बचाया गया";
+      document.getElementById("kCo2").textContent = lang === "en" ? "Est. CO2 Avoided" : "अनुमानित CO2 बचत";
+      document.getElementById("lItem").textContent = lang === "en" ? "1. Item Category" : "1. आइटम की श्रेणी";
+      document.getElementById("lCond").textContent = lang === "en" ? "2. Condition" : "2. मौजूदा स्थिति";
+      document.getElementById("lLog").textContent = lang === "en" ? "Action Log" : "एक्शन लॉग";
+      document.getElementById("btnClear").textContent = lang === "en" ? "Reset" : "रीसेट";
+      document.getElementById("customInput").placeholder = lang === "en"
+        ? "Type any item (e.g., glass jar, charger, box, peel, shirt)..."
+        : "कोई आइटम लिखें (जैसे bottle, shirt, box, cable, peel)...";
+      render();
     }
 
-    function setPreset(item, cond) {
+    function smartMatch(val) {
+      const q = val.trim().toLowerCase();
+      if (!q) return;
+      for (const it of ITEMS) {
+        if (it.keys.some(k => q.includes(k) || k.includes(q))) {
+          selItem = it.id;
+          break;
+        }
+      }
+      if (q.includes("clean") || q.includes("good") || q.includes("new") || q.includes("saf")) selCond = "good";
+      else if (q.includes("broken") || q.includes("torn") || q.includes("old") || q.includes("tuta") || q.includes("purana")) selCond = "broken";
+      else if (q.includes("dirty") || q.includes("oil") || q.includes("wet") || q.includes("ganda")) selCond = "dirty";
+      render();
+    }
+
+    function pickSample(item, cond) {
       selItem = item;
       selCond = cond;
       render();
     }
 
-    function logItem() {
-      const itemObj = ITEMS.find(i => i.id === selItem);
-      const rule = RULES[`${selItem}-${selCond}`];
+    function render() {
+      document.getElementById("itemGrid").innerHTML = ITEMS.map(i =>
+        `<button class="opt ${i.id === selItem ? "active" : ""}" onclick="selItem='${i.id}';render()">${lang === "en" ? i.en : i.hi}</button>`
+      ).join("");
+      document.getElementById("condGrid").innerHTML = CONDS.map(c =>
+        `<button class="opt ${c.id === selCond ? "active" : ""}" onclick="selCond='${c.id}';render()">${lang === "en" ? c.en : c.hi}</button>`
+      ).join("");
+
+      const item = ITEMS.find(i => i.id === selItem);
+      const cond = CONDS.find(c => c.id === selCond);
+      const r = RULES[`${selItem}-${selCond}`];
+      const actionText = lang === "en" ? r.actEn : r.actHi;
+      const descText = lang === "en" ? r.descEn : r.descHi;
+      const warnText = lang === "en" ? r.warnEn : r.warnHi;
+      const steps = lang === "en" ? r.stepsEn : r.stepsHi;
+
+      document.getElementById("resultBox").innerHTML = `
+        <div class="res-top">
+          <span class="badge ${r.tone}">${actionText}</span>
+          <div class="impact-pills">
+            <span>⚖️ ~${item.kg.toFixed(2)} kg</span>
+            <span>🌿 ~${item.co2.toFixed(2)} kg CO₂</span>
+          </div>
+        </div>
+        <p class="desc"><strong>${lang === "en" ? item.en : item.hi}</strong> (${lang === "en" ? cond.en : cond.hi}) — ${descText}</p>
+        <div class="warn-box">⚠️ <strong>${lang === "en" ? "Avoid:" : "सावधानी:"}</strong> ${warnText}</div>
+        <ul class="steps">${steps.map(s => `<li>${s}</li>`).join("")}</ul>
+        <div class="btns">
+          <button class="primary" onclick="markDone()">✓ ${lang === "en" ? "Mark Sorted" : "सॉर्टेड मार्क करें"}</button>
+          <button class="sec" onclick="copyPlan()">📋 ${lang === "en" ? "Copy Action Plan" : "एक्शन प्लान कॉपी करें"}</button>
+        </div>
+      `;
+    }
+
+    function markDone() {
+      const item = ITEMS.find(i => i.id === selItem);
+      const r = RULES[`${selItem}-${selCond}`];
       count += 1;
-      totalKg = +(totalKg + itemObj.kg).toFixed(2);
-      document.getElementById("countVal").textContent = count;
-      document.getElementById("kgVal").textContent = `${totalKg.toFixed(1)} kg`;
+      totalKg = +(totalKg + item.kg).toFixed(2);
+      totalCo2 = +(totalCo2 + item.co2).toFixed(2);
 
-      const list = document.getElementById("logList");
-      if (count === 1) list.innerHTML = "";
-      const div = document.createElement("div");
-      div.className = "log-item";
-      div.innerHTML = `<span>${itemObj.label} → <strong>${rule.action}</strong></span><span class="muted">+${itemObj.kg.toFixed(2)} kg</span>`;
-      list.prepend(div);
+      document.getElementById("vCount").textContent = count;
+      document.getElementById("vKg").textContent = `${totalKg.toFixed(2)} kg`;
+      document.getElementById("vCo2").textContent = `${totalCo2.toFixed(2)} kg`;
+
+      const box = document.getElementById("logBox");
+      if (count === 1) box.innerHTML = "";
+      const row = document.createElement("div");
+      row.className = "log-row";
+      row.innerHTML = `<span>${lang === "en" ? item.en : item.hi} → <strong>${lang === "en" ? r.actEn : r.actHi}</strong></span><span class="muted">+${item.kg.toFixed(2)} kg / +${item.co2.toFixed(2)} kg CO₂</span>`;
+      box.prepend(row);
     }
 
-    function copyText() {
-      const itemObj = ITEMS.find(i => i.id === selItem);
-      const condObj = CONDS.find(c => c.id === selCond);
-      const rule = RULES[`${selItem}-${selCond}`];
-      navigator.clipboard?.writeText(`SortSnap: ${itemObj.label} (${condObj.label}) -> ${rule.action}. ${rule.summary}`);
+    function copyPlan() {
+      const item = ITEMS.find(i => i.id === selItem);
+      const cond = CONDS.find(c => c.id === selCond);
+      const r = RULES[`${selItem}-${selCond}`];
+      const txt = `SortSnap Pro | ${item.en} (${cond.en}) -> ${r.actEn} | ${r.descEn} | Avoid: ${r.warnEn}`;
+      navigator.clipboard?.writeText(txt);
     }
 
-    function resetLog() {
-      count = 0;
-      totalKg = 0;
-      document.getElementById("countVal").textContent = "0";
-      document.getElementById("kgVal").textContent = "0.0 kg";
-      document.getElementById("logList").innerHTML = `<div class="log-item"><span>Log cleared. Ready for new test items.</span></div>`;
+    function clearLog() {
+      count = 0; totalKg = 0; totalCo2 = 0;
+      document.getElementById("vCount").textContent = "0";
+      document.getElementById("vKg").textContent = "0.00 kg";
+      document.getElementById("vCo2").textContent = "0.00 kg";
+      document.getElementById("logBox").innerHTML = `<div class="log-row"><span class="muted">${lang === "en" ? 'No items logged yet. Click "Mark Sorted" to track impact.' : 'अभी कोई आइटम लॉग नहीं हुआ है। इम्पैक्ट देखने के लिए "सॉर्टेड मार्क करें" दबाएँ।'}</span></div>`;
     }
 
     render();
