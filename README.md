@@ -3,9 +3,13 @@
 **Stop contamination before the bin** — a zero-dependency circular decision and mis-sort telemetry engine built for **Arbiter Hacks V1**.
 
 - **Live Demo:** https://prashantdev13.github.io/short-snap/
+- **Project Wiki:** See the `wiki/` folder (`Home.md`, `Architecture-and-Logic.md`, `Judging-Rubric-and-Demo.md`)
 
-## Highlights
-- **Circular Index & Pre-Bin Routing:** Scores item readiness (`Reuse > Donate > Compost/Recycle`) based on item stream and condition state.
-- **Optimal Route vs. Mis-Sort Risk:** Compares circular recovery value against contamination and landfill penalties side by side.
-- **Instant Batch Telemetry:** Supports one-click **Sample Batch**, **Run Demo**, **Mark Sorted**, and live **Waste Diverted** + **CO2 Prevented** tracking.
-- **Judge Brief & Bilingual Switch:** Built-in **Judge Brief** summary and instant **HI / EN** toggle in a single `index.html` file.
+## What Judges Look For & How ShortSnap Delivers
+- **Pre-Bin Decision Focus:** Evaluates item stream and physical condition before disposal so reuse and donation come ahead of late-stage processing.
+- **Optimal Route vs. Mis-Sort Risk:** Compares circular recovery value directly against contamination, landfill load, and wasted embodied energy.
+- **Live Batch Telemetry:** Tracks sorted units, estimated waste diverted (`kg`), estimated $\text{CO}_2$ prevented (`kg`), and `Circular Index` (`0-100`).
+- **Zero-Friction Demo & Bilingual UX:** Single-file `index.html` with no external runtime dependencies, one-click **Sample Batch**, **Run Demo**, **Judge Brief**, and **HI / EN** toggle.
+
+## Quick Run
+Open `index.html` directly in any modern browser or visit the live GitHub Pages deployment at `https://prashantdev13.github.io/short-snap/`.
